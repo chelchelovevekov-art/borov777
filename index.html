@@ -6,22 +6,21 @@
   <title>BOROV 777 — Официальная площадка канала</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
       --bg: #07080b;
-      --card: #0e1015;
-      --card-hover: #13161e;
+      --surface: #0e1015;
+      --surface-2: #141821;
       --border: rgba(255, 255, 255, 0.08);
-      --border-hi: rgba(220, 234, 250, 0.22);
+      --border-hi: rgba(215, 230, 248, 0.22);
       --text: #f4f6f9;
       --muted: #8b93a1;
       --dim: #545b68;
       --ice: #cfe3f8;
-      --crimson: #be123c;
-      --radius: 22px;
+      --radius: 20px;
     }
 
     html {
@@ -45,9 +44,9 @@
       pointer-events: none;
       z-index: 0;
       background-image:
-        radial-gradient(ellipse 65% 40% at 50% -10%, rgba(196, 222, 248, 0.11), transparent 70%),
-        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.022) 1px, transparent 1px);
+        radial-gradient(ellipse 65% 40% at 50% -10%, rgba(196, 222, 248, 0.10), transparent 70%),
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
       background-size: 100% 100%, 72px 72px, 72px 72px;
     }
 
@@ -71,7 +70,7 @@
     .f-disp { font-family: 'Unbounded', sans-serif; }
 
     .steel-grad {
-      background: linear-gradient(180deg, #ffffff 0%, #e5ecf5 50%, #8f9bad 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e5ecf5 52%, #8f9bad 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
@@ -81,7 +80,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(7, 8, 11, 0.78);
+      background: rgba(7, 8, 11, 0.8);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
@@ -129,40 +128,63 @@
     .header-btns {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .pill-ghost {
-      text-decoration: none;
-      color: #e5e9f0;
-      font-size: 13px;
+    /* ЕДИНАЯ СИСТЕМА КНОПОК */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-family: inherit;
+      font-size: 14px;
       font-weight: 600;
-      padding: 9px 16px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.03);
-      transition: border-color 0.2s, background 0.2s;
-    }
-
-    .pill-ghost:hover {
-      border-color: var(--border-hi);
-      background: rgba(255,255,255,0.07);
-    }
-
-    .pill-solid {
+      line-height: 1;
       text-decoration: none;
-      color: #07080b;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 18px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #ffffff 0%, #cfd9e6 100%);
-      transition: transform 0.18s, filter 0.2s;
-      border: none;
+      border-radius: 12px;
+      padding: 14px 22px;
       cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .pill-solid:hover { transform: translateY(-1px); filter: brightness(1.06); }
+    .btn-sm {
+      font-size: 13px;
+      padding: 10px 15px;
+      border-radius: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #ffffff 0%, #d4dde9 100%);
+      color: #07080b;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 #ffffff, 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: inset 0 1px 0 #ffffff, 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: var(--border-hi);
+      color: #f4f6f9;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.32);
+      transform: translateY(-1px);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
 
     /* HERO */
     .hero {
@@ -173,16 +195,16 @@
       font-family: 'Unbounded', sans-serif;
       font-size: clamp(36px, 6.2vw, 72px);
       font-weight: 800;
-      line-height: 1.04;
+      line-height: 1.05;
       letter-spacing: -0.03em;
       max-width: 900px;
       margin-bottom: 22px;
     }
 
     .hero-sub {
-      max-width: 620px;
+      max-width: 600px;
       font-size: clamp(15px, 1.8vw, 18px);
-      line-height: 1.6;
+      line-height: 1.65;
       color: var(--muted);
       margin-bottom: 36px;
     }
@@ -194,43 +216,12 @@
       flex-wrap: wrap;
     }
 
-    .btn-big {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 15px 28px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.18s, filter 0.2s, border-color 0.2s, background 0.2s;
-    }
-
-    .btn-big-solid {
-      background: linear-gradient(180deg, #ffffff 0%, #ccd6e4 100%);
-      color: #07080b;
-    }
-
-    .btn-big-solid:hover { transform: translateY(-1px); filter: brightness(1.06); }
-
-    .btn-big-outline {
-      background: rgba(255,255,255,0.03);
-      color: #ffffff;
-      border: 1px solid var(--border-hi);
-    }
-
-    .btn-big-outline:hover { background: rgba(255,255,255,0.08); }
-
     /* 4 ШАГА */
-    .steps-section {
-      padding: 56px 0;
-    }
+    .steps-section { padding: 56px 0; }
 
     .sec-h {
       font-family: 'Unbounded', sans-serif;
-      font-size: clamp(24px, 3.6vw, 40px);
+      font-size: clamp(24px, 3.6vw, 38px);
       font-weight: 700;
       letter-spacing: -0.025em;
       line-height: 1.15;
@@ -242,57 +233,52 @@
     .steps-grid {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
+      gap: 14px;
     }
 
     .step-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
-      transition: border-color 0.25s, background 0.25s;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
+      transition: border-color 0.22s, background 0.22s;
     }
 
     .step-card:hover {
       border-color: var(--border-hi);
-      background: var(--card-hover);
+      background: var(--surface-2);
     }
 
-    .step-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
+    .step-num {
       font-family: 'Unbounded', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       color: var(--dim);
+      margin-bottom: 20px;
     }
-
-    .step-star { color: var(--ice); font-size: 15px; }
 
     .step-title {
       font-size: 16px;
       font-weight: 700;
       color: #ffffff;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
     }
 
     .step-desc {
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.55;
       color: var(--muted);
     }
 
     /* ПАРТНЁР 1WIN */
-    .partner-section {
-      padding: 56px 0;
-    }
+    .partner-section { padding: 56px 0; }
 
     .partner-hero {
       background: linear-gradient(135deg, #131824 0%, #0b0d13 65%);
-      border: 1px solid rgba(207, 227, 248, 0.2);
-      border-radius: 28px;
+      border: 1px solid rgba(207, 227, 248, 0.18);
+      border-radius: 26px;
       padding: 42px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 24px 60px rgba(0,0,0,0.45);
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
       gap: 36px;
@@ -316,20 +302,20 @@
     .p-tag {
       font-size: 11px;
       font-weight: 600;
-      color: #fda4af;
+      color: var(--ice);
       padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(190, 18, 60, 0.18);
-      border: 1px solid rgba(225, 29, 72, 0.35);
+      border-radius: 8px;
+      background: rgba(207, 227, 248, 0.08);
+      border: 1px solid rgba(207, 227, 248, 0.18);
     }
 
     .p-big-num {
       font-family: 'Unbounded', sans-serif;
-      font-size: clamp(34px, 4.8vw, 56px);
+      font-size: clamp(32px, 4.6vw, 54px);
       font-weight: 800;
-      line-height: 1.06;
+      line-height: 1.08;
       letter-spacing: -0.03em;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .bonus-list {
@@ -352,13 +338,13 @@
     .bonus-num {
       width: 26px;
       height: 26px;
-      border-radius: 50%;
+      border-radius: 8px;
       display: grid;
       place-items: center;
       font-family: 'Unbounded', sans-serif;
       font-size: 11px;
       color: var(--ice);
-      border: 1px solid rgba(207, 227, 248, 0.25);
+      border: 1px solid rgba(207, 227, 248, 0.22);
       background: rgba(207, 227, 248, 0.06);
       flex-shrink: 0;
     }
@@ -366,15 +352,16 @@
     .p-right {
       background: #080a0f;
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 20px;
       padding: 28px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
     }
 
     .promo-label {
       font-size: 12px;
+      font-weight: 500;
       color: var(--muted);
     }
 
@@ -384,13 +371,13 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 16px 20px;
-      border-radius: 16px;
+      padding: 15px 18px;
+      border-radius: 12px;
       background: #0d1119;
       border: 1px dashed rgba(207, 227, 248, 0.28);
       color: #ffffff;
       font-family: 'Unbounded', sans-serif;
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 700;
       letter-spacing: 0.08em;
       cursor: pointer;
@@ -399,7 +386,10 @@
 
     .promo-copy:hover { border-color: var(--ice); background: #121824; }
 
-    .promo-copy small {
+    .promo-copy-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-family: 'Manrope', sans-serif;
       font-size: 12px;
       font-weight: 600;
@@ -407,10 +397,8 @@
       color: var(--ice);
     }
 
-    /* КЭШБЕК 50% + РОЗЫГРЫШИ В ТГ (BENTO 2 КОЛОНКИ) */
-    .perks-section {
-      padding: 56px 0;
-    }
+    /* КЭШБЕК 50% + РОЗЫГРЫШИ В TELEGRAM */
+    .perks-section { padding: 56px 0; }
 
     .perks-grid {
       display: grid;
@@ -419,15 +407,16 @@
     }
 
     .perk-card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 36px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 24px;
-      transition: border-color 0.25s;
+      transition: border-color 0.22s;
     }
 
     .perk-card:hover { border-color: var(--border-hi); }
@@ -439,7 +428,7 @@
 
     .perk-big {
       font-family: 'Unbounded', sans-serif;
-      font-size: clamp(42px, 5.5vw, 68px);
+      font-size: clamp(42px, 5.5vw, 66px);
       font-weight: 800;
       line-height: 1;
       letter-spacing: -0.03em;
@@ -467,13 +456,14 @@
       border-top: 1px solid var(--border);
     }
 
-    /* БОЛЬШОЙ БЛОК КАНАЛОВ */
+    /* БЛОК КАНАЛОВ */
     .channels-banner {
       margin: 40px 0 64px;
-      border-radius: 28px;
-      padding: 52px 44px;
-      background: linear-gradient(135deg, #141924 0%, #090b10 60%, #150b12 100%);
+      border-radius: 26px;
+      padding: 48px 42px;
+      background: linear-gradient(135deg, #141924 0%, #090b10 60%, #140c11 100%);
       border: 1px solid var(--border-hi);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -483,7 +473,7 @@
 
     .cb-title {
       font-family: 'Unbounded', sans-serif;
-      font-size: clamp(24px, 3.6vw, 40px);
+      font-size: clamp(24px, 3.6vw, 38px);
       font-weight: 800;
       line-height: 1.12;
       margin-bottom: 12px;
@@ -512,7 +502,7 @@
     }
 
     .faq-item {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
@@ -538,14 +528,18 @@
       cursor: pointer;
     }
 
-    .faq-q span:last-child {
+    .faq-chev {
+      width: 18px;
+      height: 18px;
       color: var(--muted);
-      font-size: 20px;
-      line-height: 1;
-      transition: transform 0.22s;
+      flex-shrink: 0;
+      transition: transform 0.22s ease, color 0.22s ease;
     }
 
-    .faq-item.open .faq-q span:last-child { transform: rotate(45deg); color: #fff; }
+    .faq-item.open .faq-chev {
+      transform: rotate(180deg);
+      color: #ffffff;
+    }
 
     .faq-a {
       display: none;
@@ -602,7 +596,7 @@
       right: 24px;
       z-index: 70;
       padding: 12px 18px;
-      border-radius: 14px;
+      border-radius: 12px;
       background: #141924;
       border: 1px solid var(--border-hi);
       color: #fff;
@@ -616,7 +610,7 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
     .reveal.in { opacity: 1; transform: translateY(0); }
 
     @media (max-width: 920px) {
@@ -663,8 +657,14 @@
       </nav>
 
       <div class="header-btns">
-        <a id="hdr-tg" href="https://t.me/borov777" target="_blank" rel="noopener noreferrer" class="pill-ghost">Telegram</a>
-        <a id="hdr-kick" href="https://kick.com/borov777" target="_blank" rel="noopener noreferrer" class="pill-solid">Kick канал</a>
+        <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+          <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          <span>Telegram</span>
+        </a>
+        <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          <svg viewBox="0 0 24 24" fill="#07080b"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
+          <span>Kick</span>
+        </a>
       </div>
     </div>
   </header>
@@ -677,8 +677,14 @@
         Официальный партнёр 1win с промокодом <strong style="color:#fff">BRV777</strong>, личный кэшбек 50% на первый депозит, прямые эфиры на Kick и все розыгрыши в Telegram.
       </p>
       <div class="hero-cta-group">
-        <a id="hero-kick" href="https://kick.com/borov777" target="_blank" rel="noopener noreferrer" class="btn-big btn-big-solid">Kick канал ✱</a>
-        <a id="hero-tg" href="https://t.me/borov777" target="_blank" rel="noopener noreferrer" class="btn-big btn-big-outline">Telegram →</a>
+        <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="#07080b"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
+          <span>Смотреть Kick</span>
+        </a>
+        <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          <span>Telegram-канал</span>
+        </a>
       </div>
     </section>
 
@@ -687,29 +693,29 @@
       <h2 class="sec-h">Как забрать<br><span>все бонусы канала</span></h2>
       <div class="steps-grid">
         <div class="step-card">
-          <div class="step-top"><span>01</span><span class="step-star">✱</span></div>
+          <div class="step-num">01</div>
           <div class="step-title">Перейди в 1win</div>
           <p class="step-desc">Зарегистрируй аккаунт по официальной ссылке канала ниже.</p>
         </div>
         <div class="step-card">
-          <div class="step-top"><span>02</span><span class="step-star">✱</span></div>
+          <div class="step-num">02</div>
           <div class="step-title">Введи BRV777</div>
           <p class="step-desc">Активируй 500% к депозиту и еженедельный Cashback до 30%.</p>
         </div>
         <div class="step-card">
-          <div class="step-top"><span>03</span><span class="step-star">✱</span></div>
+          <div class="step-num">03</div>
           <div class="step-title">Кэшбек 50% от меня</div>
           <p class="step-desc">Получай 50% кэшбека на первый депозит от BOROV 777.</p>
         </div>
         <div class="step-card">
-          <div class="step-top"><span>04</span><span class="step-star">✱</span></div>
+          <div class="step-num">04</div>
           <div class="step-title">Залетай в Telegram</div>
           <p class="step-desc">Все розыгрыши, анонсы стримов и раздачи проходят в ТГ.</p>
         </div>
       </div>
     </section>
 
-    <!-- ЕДИНСТВЕННЫЙ ПАРТНЁР: 1WIN -->
+    <!-- ПАРТНЁР: 1WIN -->
     <section id="partner" class="partner-section reveal">
       <h2 class="sec-h">Мой партнёр<br><span>и бонусы по промокоду</span></h2>
       <div class="partner-hero">
@@ -718,30 +724,34 @@
             <span class="p-name">1win</span>
             <span class="p-tag">Официальный партнёр</span>
           </div>
-          <div class="p-big-num steel-grad">+500% к депозиту</div>
+          <div class="p-big-num steel-grad">500% к депозиту</div>
           <ul class="bonus-list">
             <li><span class="bonus-num">1</span><span>500% к депозиту по промокоду</span></li>
             <li><span class="bonus-num">2</span><span>до 30% Cashback каждую неделю</span></li>
           </ul>
-          <p style="font-size:13px;color:var(--dim);">
+          <p style="font-size:13px;color:var(--dim);line-height:1.6;">
             Регистрируйся по ссылке ниже и вводи промокод <strong style="color:var(--ice)">BRV777</strong> — это закрепляет аккаунт за каналом для получения 50% кэшбека на первый депозит.
           </p>
         </div>
 
         <div class="p-right">
           <div class="promo-label">Промокод при регистрации</div>
-          <button type="button" class="promo-copy" id="copy-1win" data-copy="BRV777">
+          <button type="button" class="promo-copy" data-copy="BRV777">
             <span>BRV777</span>
-            <small>Копировать</small>
+            <span class="promo-copy-action">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Копировать</span>
+            </span>
           </button>
-          <a id="partner-1win-link" href="https://1wnaej.com/" target="_blank" rel="noopener noreferrer" class="btn-big btn-big-solid" style="width:100%;justify-content:center;">
-            Перейти в 1win →
+          <a href="https://1wnaej.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
+            <span>Перейти в 1win</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- КЭШБЕК 50% И РОЗЫГРЫШИ В TELEGRAM -->
+    <!-- КЭШБЕК 50% + РОЗЫГРЫШИ В ТГ -->
     <section id="cashback" class="perks-section reveal">
       <h2 class="sec-h">Кэшбек и розыгрыши<br><span>для зрителей канала</span></h2>
       <div class="perks-grid">
@@ -753,19 +763,20 @@
               Личное предложение от BOROV 777 для тех, кто регистрируется в 1win по ссылке канала с промокодом <strong style="color:#fff">BRV777</strong>. После первого депозита напиши в Telegram, чтобы получить 50% кэшбека.
             </p>
           </div>
-          <div class="perk-note">только для новых аккаунтов по ссылке канала · промокод BRV777</div>
+          <div class="perk-note">Только для новых аккаунтов по ссылке канала с промокодом BRV777</div>
         </div>
 
         <div class="perk-card">
           <div>
-            <div class="perk-title" style="font-size:24px;margin-bottom:14px;">Розыгрыши в Telegram</div>
+            <div class="perk-title" style="font-size:22px;margin-bottom:14px;">Розыгрыши в Telegram</div>
             <p class="perk-desc">
-              Все розыгрыши, дропы и анонсы прямых эфиров проходят исключительно в моём Telegram-канале. Подписывайся и включай уведомления, чтобы не пропускать раздачи.
+              Все розыгрыши, раздачи и анонсы прямых эфиров проходят исключительно в моём Telegram-канале. Подписывайся и включай уведомления, чтобы не пропускать посты.
             </p>
           </div>
           <div>
-            <a id="perk-tg" href="https://t.me/borov777" target="_blank" rel="noopener noreferrer" class="btn-big btn-big-outline" style="width:100%;justify-content:center;">
-              Перейти в Telegram →
+            <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
+              <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              <span>Открыть Telegram</span>
             </a>
           </div>
         </div>
@@ -781,8 +792,14 @@
         </p>
       </div>
       <div class="cb-actions">
-        <a id="cta-kick" href="https://kick.com/borov777" target="_blank" rel="noopener noreferrer" class="btn-big btn-big-solid">Kick канал ✱</a>
-        <a id="cta-tg" href="https://t.me/borov777" target="_blank" rel="noopener noreferrer" class="btn-big btn-big-outline">Telegram-канал →</a>
+        <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="#07080b"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
+          <span>Kick канал</span>
+        </a>
+        <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          <span>Telegram-канал</span>
+        </a>
       </div>
     </section>
 
@@ -805,29 +822,20 @@
   </main>
 
   <script>
-    /* =====================================================================
-       ССЫЛКИ КАНАЛА BOROV 777 — ПОДСТАВЬ СВОИ ССЫЛКИ НА KICK И TELEGRAM ТУТ
-       ===================================================================== */
-    const DATA = {
-      kickUrl: 'https://kick.com/borov777',
-      tgUrl: 'https://t.me/borov777',
-      partnerUrl: 'https://1wnaej.com/',
-      promoCode: 'BRV777',
-      faq: [
-        {
-          q: 'Как активировать промокод BRV777 в 1win?',
-          a: 'Скопируй промокод BRV777 в блоке 1win, перейди по кнопке «Перейти в 1win» и введи код при регистрации. Это даст до 500% к депозиту и еженедельный Cashback до 30%.'
-        },
-        {
-          q: 'Как получить 50% кэшбека на первый депозит от BOROV 777?',
-          a: 'Зарегистрируй новый аккаунт в 1win строго по ссылке с этого сайта с промокодом BRV777, сделай первый депозит и свяжись через наш Telegram-канал для проверки и начисления кэшбека.'
-        },
-        {
-          q: 'Где проходят розыгрыши канала?',
-          a: 'Все розыгрыши и раздачи проводятся исключительно в Telegram-канале BOROV 777 — на сайте отдельной регистрации в розыгрышах нет.'
-        }
-      ]
-    };
+    const FAQ_ITEMS = [
+      {
+        q: 'Как активировать промокод BRV777 в 1win?',
+        a: 'Скопируй промокод BRV777 в блоке 1win, перейди по кнопке «Перейти в 1win» и введи код при регистрации. Это даст до 500% к депозиту и еженедельный Cashback до 30%.'
+      },
+      {
+        q: 'Как получить 50% кэшбека на первый депозит от BOROV 777?',
+        a: 'Зарегистрируй новый аккаунт в 1win строго по ссылке с этого сайта с промокодом BRV777, сделай первый депозит и свяжись через наш Telegram-канал для проверки и начисления кэшбека.'
+      },
+      {
+        q: 'Где проходят розыгрыши канала?',
+        a: 'Все розыгрыши и раздачи проводятся исключительно в Telegram-канале BOROV 777 — на сайте отдельной регистрации в розыгрышах нет.'
+      }
+    ];
 
     let toastT = null;
     function toast(msg) {
@@ -858,11 +866,11 @@
     let flakes = [];
     function initSnow() {
       cv.width = window.innerWidth; cv.height = window.innerHeight;
-      const n = Math.min(40, Math.max(18, Math.floor(window.innerWidth / 38)));
+      const n = Math.min(36, Math.max(16, Math.floor(window.innerWidth / 40)));
       flakes = Array.from({ length: n }, () => ({
         x: Math.random() * cv.width, y: Math.random() * cv.height,
-        r: Math.random() * 1.4 + 0.4, vy: Math.random() * 0.42 + 0.16,
-        vx: (Math.random() - 0.5) * 0.18, a: Math.random() * 0.26 + 0.08
+        r: Math.random() * 1.4 + 0.4, vy: Math.random() * 0.4 + 0.15,
+        vx: (Math.random() - 0.5) * 0.16, a: Math.random() * 0.25 + 0.08
       }));
     }
     function tickSnow() {
@@ -879,13 +887,12 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      ['hdr-kick', 'hero-kick', 'cta-kick'].forEach((id) => { document.getElementById(id).href = DATA.kickUrl; });
-      ['hdr-tg', 'hero-tg', 'perk-tg', 'cta-tg'].forEach((id) => { document.getElementById(id).href = DATA.tgUrl; });
-      document.getElementById('partner-1win-link').href = DATA.partnerUrl;
-
-      document.getElementById('faq-list').innerHTML = DATA.faq.map((f, i) => `
+      document.getElementById('faq-list').innerHTML = FAQ_ITEMS.map((f, i) => `
         <div class="faq-item ${i === 0 ? 'open' : ''}">
-          <button type="button" class="faq-q"><span>${f.q}</span><span>+</span></button>
+          <button type="button" class="faq-q">
+            <span>${f.q}</span>
+            <svg class="faq-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
           <div class="faq-a">${f.a}</div>
         </div>
       `).join('');
