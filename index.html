@@ -3,579 +3,424 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BOROV 777 — Новогодний портал канала</title>
+  <title>BOROV 777</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root {
-      --bg-deep: #06090f;
-      --steel-border: rgba(148, 178, 210, 0.22);
-    }
-    html { background-color: #06090f; }
-    body {
+    html, body {
+      background-color: #050608;
+      color: #d4d8df;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #06090f;
-      background-image:
-        radial-gradient(ellipse 65% 40% at 50% 0%, rgba(56, 189, 248, 0.14), transparent 70%),
-        radial-gradient(ellipse 40% 30% at 85% 20%, rgba(190, 18, 60, 0.10), transparent 65%),
-        radial-gradient(ellipse 45% 35% at 15% 75%, rgba(56, 189, 248, 0.08), transparent 70%);
-      color: #e2e8f0;
       overflow-x: hidden;
     }
-    .font-display { font-family: 'Oswald', 'Inter', sans-serif; letter-spacing: 0.04em; }
-    .text-steel {
-      background: linear-gradient(180deg, #ffffff 0%, #dbeafe 42%, #94a3b8 72%, #cbd5e1 100%);
+
+    body {
+      background-image:
+        radial-gradient(ellipse 60% 35% at 50% -5%, rgba(190, 215, 240, 0.11), transparent 70%),
+        radial-gradient(ellipse 40% 25% at 50% 105%, rgba(140, 170, 200, 0.06), transparent 70%);
+    }
+
+    .font-display {
+      font-family: 'Oswald', sans-serif;
+      letter-spacing: 0.06em;
+    }
+
+    /* Тот самый эффект шлифованной стали как на логотипе BOROV 777 */
+    .steel-text {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e9f0 45%, #8b95a5 78%, #cfd6e0 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 12px rgba(103, 198, 255, 0.25));
+      filter: drop-shadow(0 4px 20px rgba(180, 210, 240, 0.14));
     }
-    .steel-card {
-      background: linear-gradient(145deg, rgba(19, 27, 39, 0.92) 0%, rgba(10, 14, 22, 0.96) 100%);
-      border: 1px solid var(--steel-border);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.55);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+
+    /* Строгие тёмно-стальные карточки с тонкой хромированной кромкой */
+    .steel-panel {
+      background: linear-gradient(160deg, rgba(18, 21, 27, 0.88) 0%, rgba(9, 11, 15, 0.96) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 18px 40px rgba(0, 0, 0, 0.65);
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .steel-card:hover {
-      border-color: rgba(103, 198, 255, 0.48);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 16px 38px rgba(0, 0, 0, 0.65), 0 0 24px rgba(56, 189, 248, 0.14);
+
+    .steel-panel:hover {
+      border-color: rgba(210, 228, 248, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 22px 48px rgba(0, 0, 0, 0.8), 0 0 28px rgba(180, 215, 245, 0.06);
       transform: translateY(-2px);
     }
-    .btn-steel {
-      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
-      box-shadow: 0 0 20px rgba(56, 189, 248, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+    /* Кнопка из шлифованного металла */
+    .btn-metal {
+      background: linear-gradient(180deg, #f1f5f9 0%, #cbd5e1 100%);
+      color: #07090d;
+      box-shadow: inset 0 1px 0 #ffffff, 0 8px 24px rgba(0, 0, 0, 0.45);
       transition: filter 0.2s ease, transform 0.15s ease;
     }
-    .btn-steel:hover { filter: brightness(1.1); transform: translateY(-1px); }
-    .btn-crimson {
-      background: linear-gradient(180deg, #e11d48 0%, #9f1239 100%);
-      box-shadow: 0 0 20px rgba(225, 29, 72, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-      transition: filter 0.2s ease, transform 0.15s ease;
+
+    .btn-metal:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
-    .btn-crimson:hover { filter: brightness(1.12); transform: translateY(-1px); }
-    .garland-bulb { width: 7px; height: 7px; border-radius: 9999px; animation: twinkle 3.2s infinite ease-in-out; }
-    .garland-warm { background: #fde68a; box-shadow: 0 0 10px 2px rgba(253, 230, 138, 0.75); }
-    .garland-ice { background: #7dd3fc; box-shadow: 0 0 10px 2px rgba(125, 211, 252, 0.8); }
-    .garland-red { background: #fb7185; box-shadow: 0 0 10px 2px rgba(251, 113, 133, 0.75); }
-    @keyframes twinkle { 0%, 100% { opacity: 0.45; transform: scale(0.92); } 50% { opacity: 1; transform: scale(1.15); } }
-    #snow-canvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 40; }
+
+    /* Вторичная тёмная стальная кнопка */
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #e2e8f0;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-dark:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(220, 235, 250, 0.35);
+      color: #ffffff;
+    }
+
+    /* Тонкий металлический разделитель */
+    .steel-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(215, 228, 242, 0.28) 50%, transparent 100%);
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+    }
   </style>
 </head>
-<body class="min-h-screen relative selection:bg-sky-500/30 selection:text-white">
+<body class="min-h-screen relative antialiased selection:bg-white/20 selection:text-white">
   <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 rounded-xl border border-sky-400/40 bg-slate-950/95 px-4 py-3 text-sm font-medium text-sky-100 shadow-2xl backdrop-blur-md">
-    <i data-lucide="check-circle-2" class="h-4 w-4 text-sky-400 shrink-0"></i>
-    <span id="toast-text">Готово</span>
+  <!-- Уведомление о копировании -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-2 rounded-lg border border-white/15 bg-[#0b0e13]/95 px-4 py-2.5 text-xs font-medium text-neutral-200 shadow-2xl backdrop-blur-md">
+    <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+    <span id="toast-text">Скопировано</span>
   </div>
 
-  <!-- НАВИГАЦИЯ -->
-  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-[#06090f]/85 backdrop-blur-xl">
-    <div class="hidden sm:flex items-center justify-around px-8 py-1 border-b border-slate-800/50 bg-slate-950/60" aria-hidden="true">
-      <span class="garland-bulb garland-warm" style="animation-delay:0s"></span>
-      <span class="garland-bulb garland-ice" style="animation-delay:0.4s"></span>
-      <span class="garland-bulb garland-warm" style="animation-delay:0.9s"></span>
-      <span class="garland-bulb garland-red" style="animation-delay:1.3s"></span>
-      <span class="garland-bulb garland-ice" style="animation-delay:1.8s"></span>
-      <span class="garland-bulb garland-warm" style="animation-delay:2.2s"></span>
-      <span class="garland-bulb garland-ice" style="animation-delay:2.6s"></span>
-      <span class="garland-bulb garland-red" style="animation-delay:0.6s"></span>
-      <span class="garland-bulb garland-warm" style="animation-delay:1.5s"></span>
-      <span class="garland-bulb garland-ice" style="animation-delay:2.1s"></span>
-    </div>
-
-    <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-      <a href="#top" class="flex items-center gap-3 shrink-0">
-        <div class="flex h-10 w-10 items-center justify-center rounded-full border border-sky-400/50 bg-slate-900 shadow-lg">
-          <svg viewBox="0 0 100 100" class="h-6 w-6" fill="none">
-            <defs>
-              <linearGradient id="bSteel" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="50%" stop-color="#7dd3fc"/>
-                <stop offset="100%" stop-color="#94a3b8"/>
-              </linearGradient>
-            </defs>
-            <path d="M18 88 L36 28 L86 12 L52 50 L62 68 L30 76 Z M38 42 L31 66 L50 61 L44 49 L62 31 Z" fill="url(#bSteel)" fill-rule="evenodd"/>
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <div class="font-display text-xl font-bold tracking-wider text-steel">BOROV 777</div>
-          <div class="text-[11px] uppercase tracking-widest text-slate-400">New Year Edition</div>
-        </div>
+  <!-- МИНИМАЛИСТИЧНАЯ ШАПКА -->
+  <header class="sticky top-0 z-20 border-b border-white/[0.06] bg-[#050608]/80 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-5 py-4">
+      <a href="#top" class="flex items-center gap-3">
+        <svg viewBox="0 0 100 100" class="h-7 w-7" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="metalGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="55%" stop-color="#b8c4d4"/>
+              <stop offset="100%" stop-color="#647080"/>
+            </linearGradient>
+          </defs>
+          <path d="M18 88 L36 28 L86 12 L52 50 L62 68 L30 76 Z M38 42 L31 66 L50 61 L44 49 L62 31 Z" fill="url(#metalGrad)" fill-rule="evenodd"/>
+        </svg>
+        <span class="font-display text-lg font-semibold uppercase tracking-widest steel-text">BOROV 777</span>
       </a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300">
-        <a href="#partners" class="hover:text-sky-300 transition">Партнёры</a>
-        <a href="#channels" class="hover:text-sky-300 transition">Каналы</a>
-        <a href="#giveaways" class="hover:text-sky-300 transition">Розыгрыши</a>
-        <a href="#responsible" class="hover:text-rose-300 transition">18+</a>
+      <nav class="hidden sm:flex items-center gap-8 text-xs uppercase tracking-[0.18em] text-neutral-400">
+        <a href="#partners" class="hover:text-white transition">Партнёры</a>
+        <a href="#channels" class="hover:text-white transition">Каналы</a>
+        <a href="#giveaways" class="hover:text-white transition">Розыгрыши</a>
       </nav>
 
-      <div class="flex items-center gap-2.5">
-        <button id="snow-toggle-btn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/80 px-3 py-2 text-xs font-medium text-slate-200 hover:border-sky-400/50 transition">
-          <i data-lucide="snowflake" class="h-3.5 w-3.5 text-sky-400"></i>
-          <span id="snow-toggle-label" class="hidden sm:inline">Снег: ВКЛ</span>
-        </button>
-        <a id="nav-kick-link" href="https://kick.com/borov777" target="_blank" rel="noopener noreferrer" class="btn-steel inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-950">
-          <span class="h-2 w-2 rounded-full bg-rose-600 animate-pulse"></span>
-          <span>Kick Live</span>
-        </a>
-        <button id="mobile-menu-btn" type="button" class="md:hidden inline-flex items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/80 p-2 text-slate-200" aria-label="Меню">
-          <i data-lucide="menu" class="h-5 w-5"></i>
-        </button>
-      </div>
-    </div>
-
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800/80 bg-[#080c14] px-4 py-3 space-y-2">
-      <a href="#partners" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800/70">Мои партнёры</a>
-      <a href="#channels" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800/70">Мои каналы (TG / Kick)</a>
-      <a href="#giveaways" class="block rounded-lg px-3 py-2 text-sm font-medium text-slate-200 hover:bg-slate-800/70">Новогодние розыгрыши</a>
-      <a href="#responsible" class="block rounded-lg px-3 py-2 text-sm font-medium text-rose-300 hover:bg-slate-800/70">Ответственная игра 18+</a>
+      <a id="header-kick-link" href="https://kick.com/borov777" target="_blank" rel="noopener noreferrer" class="btn-dark inline-flex items-center gap-2 rounded-md px-3.5 py-1.5 text-xs font-medium uppercase tracking-wider">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#9f1239]"></span>
+        <span>Kick</span>
+      </a>
     </div>
   </header>
 
-  <main id="top" class="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12 space-y-16 sm:space-y-20">
-    <!-- ГЛАВНЫЙ БЛОК -->
-    <section class="steel-card relative overflow-hidden rounded-3xl p-6 sm:p-10">
-      <div class="grid items-center gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-7 space-y-5">
-          <div class="inline-flex items-center gap-2 rounded-full border border-rose-500/40 bg-rose-950/50 px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-rose-200">
-            <span class="h-2 w-2 rounded-full bg-rose-500 animate-pulse"></span>
-            Новогодний сезон стримов
-          </div>
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold uppercase leading-none text-steel">BOROV 777</h1>
-          <p class="max-w-xl text-sm sm:text-base leading-relaxed text-slate-300">
-            Официальная страница канала. Здесь собраны проверенные партнёры с эксклюзивными новогодними промокодами, прямые ссылки на эфиры в <strong class="text-white">Kick</strong> и <strong class="text-white">Telegram</strong>, а также актуальные розыгрыши для зрителей.
-          </p>
-          <div class="flex flex-wrap items-center gap-3 pt-1">
-            <a href="#partners" class="btn-steel inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-950">
-              <i data-lucide="gift" class="h-4 w-4"></i>
-              <span>Бонусы партнёров</span>
-            </a>
-            <a href="#giveaways" class="btn-crimson inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white">
-              <i data-lucide="trophy" class="h-4 w-4"></i>
-              <span>Розыгрыши</span>
-            </a>
-            <a href="#channels" class="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-5 py-3 text-sm font-semibold text-slate-200 hover:border-sky-400/60 transition">
-              <i data-lucide="send" class="h-4 w-4 text-sky-400"></i>
-              <span>Мои каналы</span>
-            </a>
-          </div>
-        </div>
+  <main id="top" class="relative z-10 mx-auto max-w-5xl px-5">
+    <!-- HERO: ЧИСТЫЙ МИНИМАЛИЗМ -->
+    <section class="py-20 sm:py-28 text-center space-y-6">
+      <div class="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-[11px] uppercase tracking-[0.22em] text-neutral-300">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#9f1239]"></span>
+        <span>Новогодний сезон • 18+</span>
+      </div>
 
-        <div class="lg:col-span-5">
-          <div class="relative overflow-hidden rounded-2xl border border-sky-400/30 bg-gradient-to-br from-slate-900 via-[#0a1220] to-slate-950 p-8 text-center shadow-2xl">
-            <div class="mx-auto mb-4 flex h-28 w-28 items-center justify-center rounded-3xl border border-sky-400/40 bg-slate-950/80 shadow-[0_0_40px_rgba(56,189,248,0.22)]">
-              <svg viewBox="0 0 100 100" class="h-20 w-20" fill="none">
-                <path d="M18 88 L36 28 L86 12 L52 50 L62 68 L30 76 Z M38 42 L31 66 L50 61 L44 49 L62 31 Z" fill="url(#bSteel)" fill-rule="evenodd"/>
-              </svg>
-            </div>
-            <div class="font-display text-3xl font-bold uppercase text-steel">BOROV 777</div>
-            <div class="mt-1 text-xs uppercase tracking-[0.25em] text-sky-300/80">Стрим Онлайн • 18+</div>
-            <div class="mt-5 grid grid-cols-3 gap-2 text-center">
-              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-                <div class="font-display text-lg font-bold text-white">4+</div>
-                <div class="text-[10px] text-slate-400">Партнёра</div>
-              </div>
-              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-                <div class="font-display text-lg font-bold text-sky-300">24/7</div>
-                <div class="text-[10px] text-slate-400">Промо в TG</div>
-              </div>
-              <div class="rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
-                <div class="font-display text-lg font-bold text-rose-400">LIVE</div>
-                <div class="text-[10px] text-slate-400">Розыгрыши</div>
-              </div>
-            </div>
-          </div>
-        </div>
+      <h1 class="font-display text-6xl sm:text-8xl font-bold uppercase leading-none steel-text">
+        BOROV 777
+      </h1>
+
+      <div class="steel-divider mx-auto max-w-xs"></div>
+
+      <p class="mx-auto max-w-md text-sm leading-relaxed text-neutral-400">
+        Проверенные партнёры с промокодами канала, прямые эфиры и новогодние розыгрыши.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="#partners" class="btn-metal rounded-md px-6 py-2.5 text-xs font-semibold uppercase tracking-widest">
+          Партнёры
+        </a>
+        <a href="#giveaways" class="btn-dark rounded-md px-6 py-2.5 text-xs font-medium uppercase tracking-widest">
+          Розыгрыши
+        </a>
       </div>
     </section>
 
-    <!-- РАЗДЕЛ 1: ПАРТНЁРЫ -->
-    <section id="partners" class="scroll-mt-24 space-y-6">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <!-- РАЗДЕЛ 1: МОИ ПАРТНЁРЫ -->
+    <section id="partners" class="scroll-mt-24 py-12 space-y-8">
+      <div class="flex items-end justify-between border-b border-white/[0.07] pb-4">
         <div>
-          <div class="text-xs font-semibold uppercase tracking-widest text-sky-400">Проверенные площадки</div>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-steel mt-1">Мои партнёры</h2>
+          <div class="text-[11px] uppercase tracking-[0.22em] text-neutral-500">01 / Бонусы</div>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold uppercase steel-text mt-1">Мои партнёры</h2>
         </div>
-        <div id="partner-filters" class="flex flex-wrap gap-2">
-          <button type="button" data-filter="all" class="filter-btn rounded-lg border border-sky-400/60 bg-sky-500/20 px-3.5 py-1.5 text-xs font-semibold text-sky-200 transition">Все</button>
-          <button type="button" data-filter="bonus" class="filter-btn rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-sky-400/40 transition">Топ бонус</button>
-          <button type="button" data-filter="freespins" class="filter-btn rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-sky-400/40 transition">Фриспины</button>
-          <button type="button" data-filter="fast" class="filter-btn rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-sky-400/40 transition">Быстрый вывод</button>
-        </div>
+        <div class="hidden sm:block text-xs text-neutral-500">Нажми на промокод, чтобы скопировать</div>
       </div>
-      <div id="partners-grid" class="grid gap-5 sm:grid-cols-2"></div>
+
+      <div id="partners-grid" class="grid gap-4 sm:grid-cols-2"></div>
     </section>
 
-    <!-- РАЗДЕЛ 2: КАНАЛЫ -->
-    <section id="channels" class="scroll-mt-24 space-y-6">
-      <div>
-        <div class="text-xs font-semibold uppercase tracking-widest text-sky-400">Прямые эфиры и комьюнити</div>
-        <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-steel mt-1">Мои каналы</h2>
-      </div>
-      <div class="grid gap-6 md:grid-cols-2">
-        <div class="steel-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3.5">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-400 font-display text-2xl font-bold">K</div>
-                <div>
-                  <h3 class="font-display text-2xl font-bold uppercase text-white">KICK КАНАЛ</h3>
-                  <div id="kick-handle-label" class="text-xs font-medium text-emerald-300">kick.com/borov777</div>
-                </div>
-              </div>
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/40 bg-emerald-500/15 px-3 py-1 text-[11px] font-bold uppercase text-emerald-300">
-                <span class="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse"></span>Стримы
-              </span>
-            </div>
-            <p class="text-sm leading-relaxed text-slate-300">Главная площадка прямых эфиров. Новогодние слот-марафоны, крупные бонус-ханты, живое общение с чатом и раздачи прямо во время стрима.</p>
-          </div>
-          <a id="card-kick-link" href="https://kick.com/borov777" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-400/50 bg-emerald-500/20 px-5 py-3 text-sm font-bold text-emerald-200 hover:bg-emerald-500/30 transition">
-            <i data-lucide="tv" class="h-4 w-4"></i>
-            <span>Перейти на Kick</span>
-          </a>
-        </div>
-
-        <div class="steel-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3.5">
-                <div class="flex h-12 w-12 items-center justify-center rounded-xl border border-sky-400/40 bg-sky-500/15 text-sky-400">
-                  <i data-lucide="send" class="h-6 w-6"></i>
-                </div>
-                <div>
-                  <h3 class="font-display text-2xl font-bold uppercase text-white">TELEGRAM КАНАЛ</h3>
-                  <div id="tg-handle-label" class="text-xs font-medium text-sky-300">t.me/borov777</div>
-                </div>
-              </div>
-              <span class="inline-flex items-center gap-1.5 rounded-full border border-sky-400/40 bg-sky-500/15 px-3 py-1 text-[11px] font-bold uppercase text-sky-300">Анонсы &amp; Промо</span>
-            </div>
-            <p class="text-sm leading-relaxed text-slate-300">Уведомления о старте эфиров, секретные бездепозитные промокоды, скрины заносов и эксклюзивные новогодние розыгрыши только для подписчиков.</p>
-          </div>
-          <a id="card-tg-link" href="https://t.me/borov777" target="_blank" rel="noopener noreferrer" class="btn-steel w-full inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-slate-950">
-            <i data-lucide="send" class="h-4 w-4"></i>
-            <span>Подписаться на Telegram</span>
-          </a>
-        </div>
+    <!-- РАЗДЕЛ 2: МОИ КАНАЛЫ -->
+    <section id="channels" class="scroll-mt-24 py-12 space-y-8">
+      <div class="border-b border-white/[0.07] pb-4">
+        <div class="text-[11px] uppercase tracking-[0.22em] text-neutral-500">02 / Площадки</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold uppercase steel-text mt-1">Мои каналы</h2>
       </div>
 
-      <div class="steel-card rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-rose-500/25">
-        <div class="flex items-center gap-4">
-          <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-rose-500/40 bg-rose-500/15 text-rose-300">
-            <i data-lucide="heart-handshake" class="h-5 w-5"></i>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <!-- KICK -->
+        <a id="kick-card" href="https://kick.com/borov777" target="_blank" rel="noopener noreferrer" class="steel-panel group rounded-xl p-7 flex flex-col justify-between gap-8">
+          <div class="flex items-start justify-between">
+            <div class="space-y-1">
+              <div class="text-[11px] uppercase tracking-[0.2em] text-neutral-500">Прямые эфиры</div>
+              <h3 class="font-display text-3xl font-semibold uppercase text-white">KICK</h3>
+            </div>
+            <span class="rounded border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] uppercase tracking-widest text-neutral-300 group-hover:border-white/25 transition">
+              Открыть →
+            </span>
           </div>
-          <div>
-            <h3 class="font-display text-lg font-bold uppercase text-white">Поддержать стрим (Донат)</h3>
-            <p class="text-xs sm:text-sm text-slate-400">Отправь сообщение на экран во время эфира и поддержи развитие канала.</p>
+          <div class="space-y-2">
+            <p class="text-xs sm:text-sm leading-relaxed text-neutral-400">
+              Ежедневные стримы, бонус-ханты и живые раздачи для зрителей.
+            </p>
+            <div id="kick-handle" class="font-mono text-xs text-neutral-500">kick.com/borov777</div>
           </div>
-        </div>
-        <a id="card-donate-link" href="https://www.donationalerts.com/" target="_blank" rel="noopener noreferrer" class="btn-crimson shrink-0 inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white">
-          <i data-lucide="coins" class="h-4 w-4"></i>
-          <span>Отправить донат</span>
+        </a>
+
+        <!-- TELEGRAM -->
+        <a id="tg-card" href="https://t.me/borov777" target="_blank" rel="noopener noreferrer" class="steel-panel group rounded-xl p-7 flex flex-col justify-between gap-8">
+          <div class="flex items-start justify-between">
+            <div class="space-y-1">
+              <div class="text-[11px] uppercase tracking-[0.2em] text-neutral-500">Анонсы и промо</div>
+              <h3 class="font-display text-3xl font-semibold uppercase text-white">TELEGRAM</h3>
+            </div>
+            <span class="rounded border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[10px] uppercase tracking-widest text-neutral-300 group-hover:border-white/25 transition">
+              Перейти →
+            </span>
+          </div>
+          <div class="space-y-2">
+            <p class="text-xs sm:text-sm leading-relaxed text-neutral-400">
+              Уведомления о старте стрима, закрытые промокоды и итоги розыгрышей.
+            </p>
+            <div id="tg-handle" class="font-mono text-xs text-neutral-500">t.me/borov777</div>
+          </div>
         </a>
       </div>
     </section>
 
     <!-- РАЗДЕЛ 3: РОЗЫГРЫШИ -->
-    <section id="giveaways" class="scroll-mt-24 space-y-6">
-      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <div class="text-xs font-semibold uppercase tracking-widest text-rose-400">Новогодние призы</div>
-          <h2 class="font-display text-3xl sm:text-4xl font-bold uppercase text-steel mt-1">Розыгрыши</h2>
-        </div>
-        <div class="inline-flex rounded-xl border border-slate-800 bg-slate-950/80 p-1">
-          <button type="button" id="tab-active-btn" class="rounded-lg bg-sky-500/20 px-4 py-1.5 text-xs font-semibold text-sky-200 transition">Активные (<span id="active-giveaways-count">3</span>)</button>
-          <button type="button" id="tab-rules-btn" class="rounded-lg px-4 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200 transition">Правила участия</button>
-        </div>
+    <section id="giveaways" class="scroll-mt-24 py-12 space-y-8">
+      <div class="border-b border-white/[0.07] pb-4">
+        <div class="text-[11px] uppercase tracking-[0.22em] text-neutral-500">03 / Новогодние призы</div>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold uppercase steel-text mt-1">Розыгрыши</h2>
       </div>
 
-      <div id="giveaways-grid" class="grid gap-5 md:grid-cols-3"></div>
-
-      <div id="giveaways-rules" class="hidden steel-card rounded-2xl p-6 sm:p-8 space-y-4">
-        <h3 class="font-display text-2xl font-bold uppercase text-white">Как проходят розыгрыши на BOROV 777</h3>
-        <div class="grid gap-4 sm:grid-cols-3 text-sm text-slate-300">
-          <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
-            <div class="font-bold text-sky-300">1. Подписка на каналы</div>
-            <p class="text-xs leading-relaxed text-slate-400">Для участия необходимо быть подписанным на Telegram-канал и фолловером на Kick.</p>
-          </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
-            <div class="font-bold text-sky-300">2. Честный выбор в эфире</div>
-            <p class="text-xs leading-relaxed text-slate-400">Победители определяются случайно в прямом эфире на Kick с проверкой условий.</p>
-          </div>
-          <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
-            <div class="font-bold text-sky-300">3. Выдача призов</div>
-            <p class="text-xs leading-relaxed text-slate-400">Связь с победителями осуществляется через официального администратора в Telegram после стрима.</p>
-          </div>
-        </div>
-      </div>
+      <div id="giveaways-grid" class="grid gap-4 md:grid-cols-3"></div>
     </section>
 
     <!-- ФУТЕР 18+ -->
-    <footer id="responsible" class="scroll-mt-24 space-y-6 pb-8">
-      <div class="steel-card rounded-2xl border-rose-500/35 p-6 sm:p-7">
-        <div class="flex flex-col sm:flex-row items-start gap-5">
-          <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-rose-500/60 bg-rose-950/60 font-display text-2xl font-bold text-rose-200 shadow-lg">18+</div>
-          <div class="space-y-2">
-            <h3 class="font-display text-xl font-bold uppercase text-white">Только 18+ • Играй ответственно</h3>
-            <p class="text-xs sm:text-sm leading-relaxed text-slate-400">
-              Контент канала носит исключительно развлекательный характер и предназначен для лиц старше 18 лет. Азартные игры не являются способом заработка и сопряжены с финансовым риском. Никогда не играй на последние, заёмные или кредитные средства — устанавливай лимиты и относись к игре только как к развлечению.
-            </p>
+    <footer class="py-14 space-y-8">
+      <div class="steel-divider"></div>
+      <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        <div class="flex items-start gap-4 max-w-2xl">
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[#9f1239]/50 bg-[#9f1239]/15 font-display text-sm font-bold text-neutral-200">
+            18+
           </div>
+          <p class="text-xs leading-relaxed text-neutral-500">
+            Контент предназначен исключительно для лиц старше 18 лет и носит развлекательный характер. Азартные игры не являются способом заработка — играй ответственно и только на свободные средства.
+          </p>
         </div>
-      </div>
-      <div class="flex flex-col sm:flex-row items-center justify-between gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-500">
-        <div>© 2026 BOROV 777 • Новогоднее оформление канала</div>
-        <div class="flex items-center gap-4">
-          <a href="#partners" class="hover:text-slate-300 transition">Партнёры</a>
-          <a href="#channels" class="hover:text-slate-300 transition">Каналы</a>
-          <a href="#giveaways" class="hover:text-slate-300 transition">Розыгрыши</a>
+        <div class="text-xs uppercase tracking-widest text-neutral-600 shrink-0">
+          © BOROV 777
         </div>
       </div>
     </footer>
   </main>
 
-  <!-- МОДАЛЬНОЕ ОКНО ДЛЯ РОЗЫГРЫШЕЙ -->
-  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-    <div class="steel-card w-full max-w-md rounded-2xl p-6 space-y-5 relative">
-      <button id="modal-close-btn" type="button" class="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white transition" aria-label="Закрыть">
-        <i data-lucide="x" class="h-5 w-5"></i>
-      </button>
+  <!-- МИНИМАЛИСТИЧНОЕ МОДАЛЬНОЕ ОКНО ДЛЯ РОЗЫГРЫША -->
+  <div id="modal-backdrop" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="steel-panel w-full max-w-sm rounded-xl p-6 relative">
+      <button id="modal-close" type="button" class="absolute right-4 top-4 text-xs text-neutral-500 hover:text-white transition">✕</button>
       <div id="modal-body"></div>
     </div>
   </div>
 
   <script>
-    /* =========================================================================
-       НАСТРОЙКИ САЙТА BOROV 777 — ПОДСТАВЬ СВОИ ССЫЛКИ, ПРОМОКОДЫ И РОЗЫГРЫШИ
-       ========================================================================= */
-    const SITE_CONFIG = {
-      channels: {
-        kickUrl: 'https://kick.com/borov777',
-        kickHandle: 'kick.com/borov777',
-        telegramUrl: 'https://t.me/borov777',
-        telegramHandle: 't.me/borov777',
-        donateUrl: 'https://www.donationalerts.com/'
-      },
+    /* =====================================================================
+       НАСТРОЙКИ КАНАЛА BOROV 777 — МЕНЯЙ ССЫЛКИ, ПРОМОКОДЫ И РОЗЫГРЫШИ ТУТ
+       ===================================================================== */
+    const CONFIG = {
+      kickUrl: 'https://kick.com/borov777',
+      kickHandle: 'kick.com/borov777',
+      telegramUrl: 'https://t.me/borov777',
+      telegramHandle: 't.me/borov777',
+
       partners: [
         {
-          id: 'p1',
-          name: 'Партнёр #1',
-          badge: 'ТОП ВЫБОР',
-          badgeTone: 'sky',
-          categories: ['bonus', 'freespins'],
-          bonusTitle: '+150% к первому депозиту + 100 FS',
-          description: 'Эксклюзивный новогодний стартовый пакет по промокоду канала и приоритетная поддержка.',
+          name: 'ПАРТНЁР #1',
+          tag: 'ТОП',
+          bonus: '+150% к депозиту + 100 FS',
           promo: 'BOROV777',
-          url: 'https://example.com/partner-1'
+          url: 'https://example.com'
         },
         {
-          id: 'p2',
-          name: 'Партнёр #2',
-          badge: 'НОВЫЙ ГОД',
-          badgeTone: 'crimson',
-          categories: ['freespins', 'fast'],
-          bonusTitle: '200 Фриспинов + Кэшбэк до 20%',
-          description: 'Моментальные выплаты на карту и крипту, еженедельные турниры для зрителей стрима.',
+          name: 'ПАРТНЁР #2',
+          tag: 'НОВЫЙ ГОД',
+          bonus: '200 Фриспинов + Кэшбэк 20%',
           promo: 'BOROVNY',
-          url: 'https://example.com/partner-2'
+          url: 'https://example.com'
         },
         {
-          id: 'p3',
-          name: 'Партнёр #3',
-          badge: 'БЫСТРЫЙ ВЫВОД',
-          badgeTone: 'emerald',
-          categories: ['fast', 'bonus'],
-          bonusTitle: '+100% на депозит + 50 FS без отыгрыша',
-          description: 'Вывод за 5 минут, большой выбор провайдеров и регулярные бонус-коды в нашем Telegram.',
+          name: 'ПАРТНЁР #3',
+          tag: 'БЫСТРЫЙ ВЫВОД',
+          bonus: '+100% на депозит + 50 FS',
           promo: 'BOROVFAST',
-          url: 'https://example.com/partner-3'
+          url: 'https://example.com'
         },
         {
-          id: 'p4',
-          name: 'Партнёр #4',
-          badge: 'VIP СТАТУС',
-          badgeTone: 'amber',
-          categories: ['bonus'],
-          bonusTitle: 'VIP-пакет до +200% + Личный менеджер',
-          description: 'Повышенные лимиты на вывод, закрытые новогодние дропы и индивидуальные подарки.',
+          name: 'ПАРТНЁР #4',
+          tag: 'VIP',
+          bonus: 'VIP-пакет до +200%',
           promo: 'BOROVVIP',
-          url: 'https://example.com/partner-4'
+          url: 'https://example.com'
         }
       ],
+
       giveaways: [
         {
           id: 'g1',
-          title: 'Новогодний занос для подписчиков',
-          prize: '50 000 ₽ • 10 победителей',
-          badge: 'ГЛАВНЫЙ ПРИЗ',
-          endsInHours: 74,
-          participants: 342,
-          requirement: 'Подписка на Telegram и Kick + никнейм в заявке'
+          title: 'Новогодний розыгрыш',
+          prize: '50 000 ₽ • 10 мест',
+          condition: 'Подписка на Telegram и Kick',
+          endsInHours: 72
         },
         {
           id: 'g2',
-          title: 'Еженедельный дроп на стриме',
-          prize: '15 000 ₽ • 5 победителей',
-          badge: 'КАЖДУЮ НЕДЕЛЮ',
-          endsInHours: 29,
-          participants: 189,
-          requirement: 'Быть на прямом эфире Kick во время подведения итогов'
+          title: 'Дроп на стриме',
+          prize: '15 000 ₽ • 5 мест',
+          condition: 'Быть на эфире Kick',
+          endsInHours: 28
         },
         {
           id: 'g3',
-          title: 'Секретный промо-бокс в Telegram',
-          prize: '500 Фриспинов • 20 призов',
-          badge: 'БЫСТРЫЙ РОЗЫГРЫШ',
-          endsInHours: 11,
-          participants: 264,
-          requirement: 'Подписка на Telegram-канал и активность в комментариях'
+          title: 'Промо-бокс в TG',
+          prize: '500 Фриспинов',
+          condition: 'Подписка на Telegram-канал',
+          endsInHours: 12
         }
       ]
     };
 
-    const state = { partnerFilter: 'all', giveawayTab: 'active', snowEnabled: true, joinedGiveaways: {}, giveawayEndTimes: {} };
-    try {
-      const saved = localStorage.getItem('borov777_joined_giveaways');
-      if (saved) state.joinedGiveaways = JSON.parse(saved);
-    } catch (_) {}
-    const nowMs = Date.now();
-    SITE_CONFIG.giveaways.forEach((g) => { state.giveawayEndTimes[g.id] = nowMs + g.endsInHours * 3600 * 1000; });
+    let joined = {};
+    try { joined = JSON.parse(localStorage.getItem('borov777_gw') || '{}'); } catch (_) {}
+
+    const endTimes = {};
+    const now = Date.now();
+    CONFIG.giveaways.forEach((g) => { endTimes[g.id] = now + g.endsInHours * 3600 * 1000; });
 
     let toastTimer = null;
     function showToast(msg) {
-      const toast = document.getElementById('toast');
+      const el = document.getElementById('toast');
       document.getElementById('toast-text').textContent = msg;
-      toast.classList.remove('hidden'); toast.classList.add('flex');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2800);
+      el.classList.remove('hidden'); el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.classList.add('hidden'); el.classList.remove('flex'); }, 2400);
     }
 
-    function copyText(val) {
+    function copyPromo(code) {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val).then(() => showToast(`Промокод ${val} скопирован!`), () => fallbackCopy(val));
-      } else { fallbackCopy(val); }
+        navigator.clipboard.writeText(code).then(() => showToast(`Промокод ${code} скопирован`), () => fallbackCopy(code));
+      } else { fallbackCopy(code); }
     }
-    function fallbackCopy(val) {
+    function fallbackCopy(code) {
       const ta = document.createElement('textarea');
-      ta.value = val; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      ta.value = code; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); showToast(`Промокод ${val} скопирован!`); } catch (_) { showToast(`Промокод: ${val}`); }
+      try { document.execCommand('copy'); showToast(`Промокод ${code} скопирован`); } catch (_) {}
       document.body.removeChild(ta);
     }
 
-    function badgeClasses(tone) {
-      if (tone === 'crimson') return 'border-rose-500/40 bg-rose-500/15 text-rose-200';
-      if (tone === 'emerald') return 'border-emerald-500/40 bg-emerald-500/15 text-emerald-200';
-      if (tone === 'amber') return 'border-amber-400/40 bg-amber-500/15 text-amber-200';
-      return 'border-sky-400/40 bg-sky-500/15 text-sky-200';
+    function formatTime(ms) {
+      if (ms <= 0) return '00:00:00';
+      const s = Math.floor(ms / 1000);
+      const d = Math.floor(s / 86400);
+      const h = String(Math.floor((s % 86400) / 3600)).padStart(2, '0');
+      const m = String(Math.floor((s % 3600) / 60)).padStart(2, '0');
+      const sec = String(s % 60).padStart(2, '0');
+      return d > 0 ? `${d}д ${h}:${m}:${sec}` : `${h}:${m}:${sec}`;
     }
 
     function renderPartners() {
-      const grid = document.getElementById('partners-grid');
-      const list = SITE_CONFIG.partners.filter((p) => state.partnerFilter === 'all' ? true : p.categories.includes(state.partnerFilter));
-      grid.innerHTML = list.map((p) => `
-        <article class="steel-card rounded-2xl p-6 flex flex-col justify-between gap-5">
-          <div class="space-y-3.5">
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-700 bg-slate-900 font-display text-lg font-bold text-sky-300">777</div>
-                <h3 class="font-display text-xl font-bold uppercase text-white">${p.name}</h3>
-              </div>
-              <span class="rounded-full border px-2.5 py-0.5 text-[11px] font-bold uppercase ${badgeClasses(p.badgeTone)}">${p.badge}</span>
-            </div>
-            <div class="rounded-xl border border-sky-500/20 bg-slate-950/70 px-4 py-3">
-              <div class="text-[11px] uppercase tracking-wider text-slate-400">Бонус по промокоду</div>
-              <div class="mt-0.5 text-base font-bold text-sky-200">${p.bonusTitle}</div>
-            </div>
-            <p class="text-xs sm:text-sm leading-relaxed text-slate-400">${p.description}</p>
-          </div>
+      document.getElementById('partners-grid').innerHTML = CONFIG.partners.map((p) => `
+        <article class="steel-panel rounded-xl p-6 flex flex-col justify-between gap-6">
           <div class="space-y-3">
-            <div class="flex items-center justify-between rounded-xl border border-dashed border-slate-600/80 bg-slate-950/80 px-3.5 py-2.5">
-              <div>
-                <div class="text-[10px] uppercase tracking-wider text-slate-500">Промокод</div>
-                <div class="font-mono text-sm font-bold tracking-wider text-white">${p.promo}</div>
-              </div>
-              <button type="button" data-copy-promo="${p.promo}" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/90 px-3 py-1.5 text-xs font-semibold text-slate-200 hover:border-sky-400/60 transition">
-                <i data-lucide="copy" class="h-3.5 w-3.5"></i><span>Копировать</span>
-              </button>
+            <div class="flex items-center justify-between gap-3">
+              <h3 class="font-display text-2xl font-semibold uppercase text-white">${p.name}</h3>
+              <span class="rounded border border-white/10 bg-white/[0.04] px-2.5 py-0.5 text-[10px] uppercase tracking-widest text-neutral-300">${p.tag}</span>
             </div>
-            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn-steel w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-slate-950">
-              <span>Забрать бонус</span><i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+            <p class="text-sm font-medium text-neutral-200">${p.bonus}</p>
+          </div>
+
+          <div class="flex items-center gap-2.5">
+            <button type="button" data-copy="${p.promo}" class="btn-dark flex-1 rounded-md px-3.5 py-2.5 text-left font-mono text-xs tracking-widest flex items-center justify-between">
+              <span>${p.promo}</span>
+              <span class="text-[10px] font-sans uppercase tracking-wider text-neutral-500">Копия</span>
+            </button>
+            <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="btn-metal rounded-md px-5 py-2.5 text-xs font-semibold uppercase tracking-wider shrink-0">
+              Забрать
             </a>
           </div>
         </article>
       `).join('');
-      if (window.lucide) lucide.createIcons();
-    }
-
-    function formatRemaining(ms) {
-      if (ms <= 0) return '00д : 00ч : 00м : 00с';
-      const s = Math.floor(ms / 1000), d = Math.floor(s / 86400), h = Math.floor((s % 86400) / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${pad(d)}д : ${pad(h)}ч : ${pad(m)}м : ${pad(sec)}с`;
     }
 
     function renderGiveaways() {
-      const grid = document.getElementById('giveaways-grid');
-      const rules = document.getElementById('giveaways-rules');
-      document.getElementById('active-giveaways-count').textContent = SITE_CONFIG.giveaways.length;
-      if (state.giveawayTab === 'rules') { grid.classList.add('hidden'); rules.classList.remove('hidden'); return; }
-      rules.classList.add('hidden'); grid.classList.remove('hidden');
-      grid.innerHTML = SITE_CONFIG.giveaways.map((g) => {
-        const nick = state.joinedGiveaways[g.id];
-        const count = g.participants + (nick ? 1 : 0);
+      document.getElementById('giveaways-grid').innerHTML = CONFIG.giveaways.map((g) => {
+        const nick = joined[g.id];
         return `
-          <article class="steel-card rounded-2xl p-6 flex flex-col justify-between gap-5">
-            <div class="space-y-3.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full border border-rose-500/40 bg-rose-500/15 px-2.5 py-0.5 text-[10px] font-bold uppercase text-rose-200">${g.badge}</span>
-                <span class="inline-flex items-center gap-1 text-xs text-slate-400"><i data-lucide="users" class="h-3.5 w-3.5 text-sky-400"></i><span>${count}</span></span>
-              </div>
-              <h3 class="font-display text-xl font-bold uppercase text-white leading-snug">${g.title}</h3>
-              <div class="rounded-xl border border-rose-500/25 bg-rose-950/25 px-3.5 py-2.5">
-                <div class="text-[10px] uppercase tracking-wider text-rose-300/80">Призовой фонд</div>
-                <div class="text-sm font-bold text-white mt-0.5">${g.prize}</div>
-              </div>
-              <p class="text-xs leading-relaxed text-slate-400">${g.requirement}</p>
-            </div>
+          <article class="steel-panel rounded-xl p-6 flex flex-col justify-between gap-6">
             <div class="space-y-3">
-              <div class="rounded-xl border border-slate-800 bg-slate-950/80 px-3.5 py-2 text-center">
-                <div class="text-[10px] uppercase tracking-wider text-slate-500">До итогов</div>
-                <div data-timer-id="${g.id}" class="font-mono text-sm font-bold text-sky-300 mt-0.5">${formatRemaining(state.giveawayEndTimes[g.id] - Date.now())}</div>
+              <div class="flex items-center justify-between text-[11px] font-mono text-neutral-500">
+                <span>ДО ИТОГОВ</span>
+                <span data-timer="${g.id}" class="text-neutral-200">${formatTime(endTimes[g.id] - Date.now())}</span>
               </div>
-              ${nick
-                ? `<div class="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-4 py-2.5 text-xs font-bold text-emerald-300"><i data-lucide="check-circle-2" class="h-4 w-4"></i><span>Заявка принята (${nick})</span></div>`
-                : `<button type="button" data-join-giveaway="${g.id}" class="btn-crimson w-full inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white"><i data-lucide="ticket" class="h-4 w-4"></i><span>Участвовать</span></button>`
-              }
+              <h3 class="font-display text-2xl font-semibold uppercase text-white leading-tight">${g.title}</h3>
+              <div class="text-sm font-medium text-neutral-200">${g.prize}</div>
+              <p class="text-xs text-neutral-500">${g.condition}</p>
             </div>
+            ${nick
+              ? `<div class="rounded-md border border-white/15 bg-white/[0.05] px-4 py-2.5 text-center text-xs text-neutral-200">Участвуете: <span class="font-mono">${nick}</span></div>`
+              : `<button type="button" data-join="${g.id}" class="btn-metal w-full rounded-md px-4 py-2.5 text-xs font-semibold uppercase tracking-widest">Участвовать</button>`
+            }
           </article>
         `;
       }).join('');
-      if (window.lucide) lucide.createIcons();
     }
 
-    function openGiveawayModal(id) {
-      const g = SITE_CONFIG.giveaways.find((x) => x.id === id);
+    function openModal(gid) {
+      const g = CONFIG.giveaways.find((x) => x.id === gid);
       if (!g) return;
       document.getElementById('modal-body').innerHTML = `
-        <form id="giveaway-form" data-giveaway-id="${g.id}" class="space-y-4">
+        <form id="gw-form" data-gid="${g.id}" class="space-y-4">
           <div class="space-y-1">
-            <div class="text-xs font-semibold uppercase tracking-wider text-rose-400">Заявка на участие</div>
-            <h3 class="font-display text-2xl font-bold uppercase text-white">${g.title}</h3>
-            <p class="text-xs text-sky-300 font-semibold">${g.prize}</p>
+            <div class="text-[10px] uppercase tracking-[0.2em] text-neutral-500">Участие в розыгрыше</div>
+            <h3 class="font-display text-2xl font-semibold uppercase text-white">${g.title}</h3>
+            <div class="text-xs text-neutral-400">${g.prize}</div>
           </div>
-          <div class="space-y-2">
-            <label for="gw-nick" class="block text-xs font-medium text-slate-300">Твой ник на Kick или @username в Telegram</label>
-            <input id="gw-nick" type="text" required minlength="2" maxlength="40" placeholder="@username" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-sky-400 focus:outline-none" />
-          </div>
-          <label class="flex items-start gap-2.5 text-xs text-slate-400 cursor-pointer">
-            <input type="checkbox" required class="mt-0.5 rounded border-slate-700 bg-slate-900" />
-            <span>Подтверждаю, что мне исполнилось 18 лет и я подписан на Telegram и Kick канала BOROV 777.</span>
-          </label>
-          <button type="submit" class="btn-crimson w-full rounded-xl px-4 py-3 text-sm font-bold text-white">Подтвердить участие</button>
+          <input id="gw-nick" type="text" required minlength="2" maxlength="40" placeholder="Ник на Kick или @telegram" class="w-full rounded-md border border-white/15 bg-[#050608] px-3.5 py-2.5 text-sm text-white placeholder-neutral-600 focus:border-white/40 focus:outline-none" />
+          <button type="submit" class="btn-metal w-full rounded-md py-2.5 text-xs font-semibold uppercase tracking-widest">Подтвердить</button>
         </form>
       `;
       const b = document.getElementById('modal-backdrop');
@@ -587,108 +432,80 @@
       b.classList.add('hidden'); b.classList.remove('flex');
     }
 
-    // Снег на Canvas
-    const snowCanvas = document.getElementById('snow-canvas');
-    const snowCtx = snowCanvas.getContext('2d');
-    let flakes = [], snowRaf = null;
+    // Тонкий, ненавязчивый зимний снег
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+    let flakes = [];
     function initSnow() {
-      snowCanvas.width = window.innerWidth; snowCanvas.height = window.innerHeight;
-      const count = Math.min(85, Math.max(35, Math.floor(window.innerWidth / 18)));
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const count = Math.min(55, Math.max(25, Math.floor(window.innerWidth / 28)));
       flakes = Array.from({ length: count }, () => ({
-        x: Math.random() * snowCanvas.width, y: Math.random() * snowCanvas.height,
-        r: Math.random() * 2.4 + 0.8, vy: Math.random() * 0.9 + 0.35, vx: (Math.random() - 0.5) * 0.45, alpha: Math.random() * 0.5 + 0.2
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.6 + 0.5,
+        vy: Math.random() * 0.55 + 0.2,
+        vx: (Math.random() - 0.5) * 0.25,
+        a: Math.random() * 0.35 + 0.1
       }));
     }
-    function drawSnow() {
-      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      if (!state.snowEnabled) { snowRaf = null; return; }
+    function tickSnow() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (const f of flakes) {
-        f.y += f.vy; f.x += f.vx + Math.sin(f.y * 0.015) * 0.25;
-        if (f.y > snowCanvas.height + 5) { f.y = -5; f.x = Math.random() * snowCanvas.width; }
-        if (f.x > snowCanvas.width + 5) f.x = -5;
-        if (f.x < -5) f.x = snowCanvas.width + 5;
-        snowCtx.beginPath(); snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-        snowCtx.fillStyle = `rgba(224, 242, 254, ${f.alpha})`; snowCtx.fill();
+        f.y += f.vy; f.x += f.vx;
+        if (f.y > canvas.height) { f.y = -4; f.x = Math.random() * canvas.width; }
+        if (f.x > canvas.width) f.x = 0;
+        if (f.x < 0) f.x = canvas.width;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(225, 235, 248, ${f.a})`;
+        ctx.fill();
       }
-      snowRaf = requestAnimationFrame(drawSnow);
+      requestAnimationFrame(tickSnow);
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('nav-kick-link').href = SITE_CONFIG.channels.kickUrl;
-      document.getElementById('card-kick-link').href = SITE_CONFIG.channels.kickUrl;
-      document.getElementById('kick-handle-label').textContent = SITE_CONFIG.channels.kickHandle;
-      document.getElementById('card-tg-link').href = SITE_CONFIG.channels.telegramUrl;
-      document.getElementById('tg-handle-label').textContent = SITE_CONFIG.channels.telegramHandle;
-      document.getElementById('card-donate-link').href = SITE_CONFIG.channels.donateUrl;
+      document.getElementById('header-kick-link').href = CONFIG.kickUrl;
+      document.getElementById('kick-card').href = CONFIG.kickUrl;
+      document.getElementById('kick-handle').textContent = CONFIG.kickHandle;
+      document.getElementById('tg-card').href = CONFIG.telegramUrl;
+      document.getElementById('tg-handle').textContent = CONFIG.telegramHandle;
 
-      renderPartners(); renderGiveaways();
-      if (window.lucide) lucide.createIcons();
-      initSnow(); drawSnow();
+      renderPartners();
+      renderGiveaways();
+      initSnow();
+      tickSnow();
       window.addEventListener('resize', initSnow);
 
       setInterval(() => {
-        document.querySelectorAll('[data-timer-id]').forEach((el) => {
-          const id = el.getAttribute('data-timer-id');
-          if (state.giveawayEndTimes[id]) el.textContent = formatRemaining(state.giveawayEndTimes[id] - Date.now());
+        document.querySelectorAll('[data-timer]').forEach((el) => {
+          const id = el.getAttribute('data-timer');
+          if (endTimes[id]) el.textContent = formatTime(endTimes[id] - Date.now());
         });
       }, 1000);
 
-      document.getElementById('mobile-menu-btn').addEventListener('click', () => document.getElementById('mobile-menu').classList.toggle('hidden'));
-      document.getElementById('snow-toggle-btn').addEventListener('click', () => {
-        state.snowEnabled = !state.snowEnabled;
-        document.getElementById('snow-toggle-label').textContent = state.snowEnabled ? 'Снег: ВКЛ' : 'Снег: ВЫКЛ';
-        if (state.snowEnabled && !snowRaf) drawSnow();
-        else if (!state.snowEnabled) snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-      });
-
-      document.getElementById('partner-filters').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-filter]');
-        if (!btn) return;
-        state.partnerFilter = btn.getAttribute('data-filter');
-        document.querySelectorAll('.filter-btn').forEach((b) => {
-          const active = b.getAttribute('data-filter') === state.partnerFilter;
-          b.className = active
-            ? 'filter-btn rounded-lg border border-sky-400/60 bg-sky-500/20 px-3.5 py-1.5 text-xs font-semibold text-sky-200 transition'
-            : 'filter-btn rounded-lg border border-slate-700 bg-slate-900/70 px-3.5 py-1.5 text-xs font-semibold text-slate-300 hover:border-sky-400/40 transition';
-        });
-        renderPartners();
-      });
-
-      const tabActive = document.getElementById('tab-active-btn');
-      const tabRules = document.getElementById('tab-rules-btn');
-      tabActive.addEventListener('click', () => {
-        state.giveawayTab = 'active';
-        tabActive.className = 'rounded-lg bg-sky-500/20 px-4 py-1.5 text-xs font-semibold text-sky-200 transition';
-        tabRules.className = 'rounded-lg px-4 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200 transition';
-        renderGiveaways();
-      });
-      tabRules.addEventListener('click', () => {
-        state.giveawayTab = 'rules';
-        tabRules.className = 'rounded-lg bg-sky-500/20 px-4 py-1.5 text-xs font-semibold text-sky-200 transition';
-        tabActive.className = 'rounded-lg px-4 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200 transition';
-        renderGiveaways();
-      });
-
       document.body.addEventListener('click', (e) => {
-        const copyBtn = e.target.closest('[data-copy-promo]');
-        if (copyBtn) { copyText(copyBtn.getAttribute('data-copy-promo')); return; }
-        const joinBtn = e.target.closest('[data-join-giveaway]');
-        if (joinBtn) { openGiveawayModal(joinBtn.getAttribute('data-join-giveaway')); return; }
+        const c = e.target.closest('[data-copy]');
+        if (c) { copyPromo(c.getAttribute('data-copy')); return; }
+        const j = e.target.closest('[data-join]');
+        if (j) { openModal(j.getAttribute('data-join')); return; }
         if (e.target.id === 'modal-backdrop') closeModal();
       });
-      document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
 
       document.getElementById('modal-body').addEventListener('submit', (e) => {
-        const form = e.target.closest('#giveaway-form');
-        if (!form) return;
+        const f = e.target.closest('#gw-form');
+        if (!f) return;
         e.preventDefault();
-        const gid = form.getAttribute('data-giveaway-id');
+        const gid = f.getAttribute('data-gid');
         const nick = document.getElementById('gw-nick').value.trim();
         if (!nick) return;
-        state.joinedGiveaways[gid] = nick;
-        try { localStorage.setItem('borov777_joined_giveaways', JSON.stringify(state.joinedGiveaways)); } catch (_) {}
-        closeModal(); renderGiveaways();
-        showToast(`Вы участвуете в розыгрыше под ником ${nick}!`);
+        joined[gid] = nick;
+        try { localStorage.setItem('borov777_gw', JSON.stringify(joined)); } catch (_) {}
+        closeModal();
+        renderGiveaways();
+        showToast(`Заявка принята (${nick})`);
       });
     });
   </script>
