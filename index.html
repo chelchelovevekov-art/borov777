@@ -12,31 +12,29 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg: #07080b;
-      --surface: #0e1015;
-      --surface-2: #141821;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-hi: rgba(215, 230, 248, 0.22);
+      --bg: #06070a;
+      --sidebar: #090b10;
+      --surface: #0d1016;
+      --surface-2: #121722;
+      --border: rgba(255, 255, 255, 0.075);
+      --border-hi: rgba(210, 228, 248, 0.22);
       --text: #f4f6f9;
-      --muted: #8b93a1;
-      --dim: #545b68;
+      --muted: #8a93a3;
+      --dim: #545d6d;
       --ice: #cfe3f8;
       --kick: #53fc18;
-      --radius: 20px;
+      --tg: #2aabee;
+      --crimson: #be123c;
+      --sidebar-w: 256px;
     }
 
-    html {
-      scroll-behavior: smooth;
+    html, body {
       background: var(--bg);
       color: var(--text);
       font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-font-smoothing: antialiased;
-    }
-
-    body {
-      background: var(--bg);
+      min-height: 100vh;
       overflow-x: hidden;
-      position: relative;
     }
 
     body::before {
@@ -45,11 +43,9 @@
       inset: 0;
       pointer-events: none;
       z-index: 0;
-      background-image:
-        radial-gradient(ellipse 65% 40% at 50% -10%, rgba(196, 222, 248, 0.10), transparent 70%),
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 100% 100%, 72px 72px, 72px 72px;
+      background:
+        radial-gradient(ellipse 60% 35% at 62% -5%, rgba(196, 222, 248, 0.09), transparent 70%),
+        radial-gradient(ellipse 35% 30% at 95% 85%, rgba(190, 18, 60, 0.06), transparent 65%);
     }
 
     #snow {
@@ -61,77 +57,236 @@
       z-index: 1;
     }
 
-    .container {
-      position: relative;
-      z-index: 2;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
     .f-disp { font-family: 'Unbounded', sans-serif; }
 
     .steel-grad {
-      background: linear-gradient(180deg, #ffffff 0%, #e5ecf5 52%, #8f9bad 100%);
+      background: linear-gradient(180deg, #ffffff 0%, #e5ecf5 52%, #8c98ab 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    /* ХЕДЕР */
-    .header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(7, 8, 11, 0.82);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-bottom: 1px solid var(--border);
+    /* APP SHELL */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      min-height: 100vh;
     }
 
-    .header-in {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 24px;
-      height: 70px;
+    /* SIDEBAR */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-w);
+      background: rgba(9, 11, 16, 0.92);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px 16px;
+      z-index: 40;
+    }
+
+    .sb-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 10px 22px;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .sb-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, #171d28, #090b10);
+      border: 1px solid var(--border-hi);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .sb-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .sb-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--dim);
+      margin-top: 3px;
+    }
+
+    .sb-status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--dim);
+    }
+
+    .sb-status.is-live { color: #d8ffca; }
+    .sb-status.is-live .sb-status-dot {
+      background: var(--kick);
+      box-shadow: 0 0 8px var(--kick);
+      animation: livePulse 1.6s infinite ease-in-out;
+    }
+
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .sb-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 18px;
+    }
+
+    .sb-group-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+      padding: 12px 12px 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.18s, color 0.18s, border-color 0.18s;
+    }
+
+    .nav-item svg { width: 18px; height: 18px; flex-shrink: 0; opacity: 0.8; }
+
+    .nav-item:hover {
+      background: rgba(255, 255, 255, 0.04);
+      color: #ffffff;
+    }
+
+    .nav-item.active {
+      background: linear-gradient(135deg, rgba(207, 227, 248, 0.11), rgba(255, 255, 255, 0.03));
+      border-color: rgba(207, 227, 248, 0.2);
+      color: #ffffff;
+    }
+
+    .nav-item.active svg { opacity: 1; color: var(--ice); }
+
+    .nav-live-tag {
+      margin-left: auto;
+      display: none;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(83, 252, 24, 0.14);
+      color: var(--kick);
+      border: 1px solid rgba(83, 252, 24, 0.4);
+    }
+
+    .nav-live-tag.show { display: inline-block; }
+
+    .sb-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sb-promo-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: #0d1017;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .sb-promo-box:hover { border-color: var(--border-hi); }
+
+    .sb-promo-code {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.05em;
+    }
+
+    .sb-promo-sub { font-size: 11px; color: var(--dim); }
+
+    /* MAIN WORKSPACE */
+    .workspace {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      height: 68px;
+      padding: 0 36px;
+      background: rgba(6, 7, 10, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
 
-    .logo {
-      display: inline-flex;
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mobile-logo { display: none; align-items: center; gap: 9px; text-decoration: none; color: #fff; font-family: 'Unbounded', sans-serif; font-size: 14px; font-weight: 700; }
+
+    .page-crumb {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .topbar-right {
+      display: flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
-      color: #fff;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      flex-shrink: 0;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav a {
-      text-decoration: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .nav a:hover { color: #ffffff; }
-
-    .header-btns {
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     /* КНОПКИ */
@@ -141,61 +296,43 @@
       justify-content: center;
       gap: 9px;
       font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 13px;
+      font-weight: 700;
       line-height: 1;
       text-decoration: none;
-      border-radius: 12px;
-      padding: 14px 22px;
+      border-radius: 11px;
+      padding: 12px 18px;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .btn-sm {
-      font-size: 13px;
-      padding: 10px 15px;
-      border-radius: 10px;
-    }
+    .btn-lg { padding: 15px 24px; font-size: 14px; border-radius: 13px; }
 
     .btn-primary {
       background: linear-gradient(180deg, #ffffff 0%, #d4dde9 100%);
       color: #07080b;
-      font-weight: 700;
-      box-shadow: inset 0 1px 0 #ffffff, 0 8px 24px rgba(0, 0, 0, 0.35);
+      box-shadow: inset 0 1px 0 #ffffff, 0 8px 22px rgba(0, 0, 0, 0.35);
     }
 
-    .btn-primary:hover {
-      transform: translateY(-1px);
-      box-shadow: inset 0 1px 0 #ffffff, 0 12px 28px rgba(0, 0, 0, 0.5);
-    }
+    .btn-primary:hover { transform: translateY(-1px); }
 
     .btn-secondary {
       background: rgba(255, 255, 255, 0.04);
       border-color: var(--border-hi);
       color: #f4f6f9;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
-    .btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.09);
-      border-color: rgba(255, 255, 255, 0.32);
-      transform: translateY(-1px);
-    }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(255, 255, 255, 0.32); }
 
-    .btn svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
-    /* LIVE СОСТОЯНИЕ KICK */
-    .btn-live-active {
-      background: rgba(83, 252, 24, 0.14) !important;
-      border-color: rgba(83, 252, 24, 0.55) !important;
+    .btn-live {
+      background: rgba(83, 252, 24, 0.13) !important;
+      border-color: rgba(83, 252, 24, 0.5) !important;
       color: #eaffdf !important;
-      box-shadow: 0 0 22px rgba(83, 252, 24, 0.22) !important;
+      box-shadow: 0 0 22px rgba(83, 252, 24, 0.2) !important;
     }
+
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
 
     .live-dot {
       width: 7px;
@@ -207,295 +344,212 @@
       display: none;
     }
 
-    .btn-live-active .live-dot { display: inline-block; }
-    .btn-live-active .kick-ico { display: none; }
+    .btn-live .live-dot { display: inline-block; }
+    .btn-live .kick-ico { display: none; }
 
-    @keyframes livePulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
+    /* VIEWS CONTAINER */
+    .content {
+      flex: 1;
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 36px 72px;
     }
 
-    /* МОБИЛЬНАЯ КНОПКА-БУРГЕР И ПАНЕЛЬ */
-    .burger-btn {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      border: 1px solid var(--border-hi);
-      background: rgba(255, 255, 255, 0.04);
-      color: #ffffff;
-      cursor: pointer;
+    .view { display: none; animation: fadeIn 0.28s ease; }
+    .view.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .mobile-drawer {
-      display: none;
-      border-top: 1px solid var(--border);
-      background: rgba(9, 11, 16, 0.96);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      padding: 16px 24px 22px;
-    }
-
-    .mobile-drawer.open { display: block; }
-
-    .mobile-links {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-bottom: 16px;
-    }
-
-    .mobile-links a {
-      text-decoration: none;
-      color: #e4e9f2;
-      font-size: 15px;
-      font-weight: 600;
-      padding: 12px 14px;
-      border-radius: 12px;
-      transition: background 0.18s;
-    }
-
-    .mobile-links a:hover { background: rgba(255,255,255,0.06); }
-
-    .mobile-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* HERO */
-    .hero { padding: 92px 0 64px; }
-
-    .live-banner {
-      display: none;
-      align-items: center;
-      gap: 10px;
-      width: fit-content;
-      margin-bottom: 22px;
-      padding: 7px 14px;
-      border-radius: 10px;
-      background: rgba(83, 252, 24, 0.10);
-      border: 1px solid rgba(83, 252, 24, 0.35);
-      color: #d9ffcc;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .live-banner.show { display: inline-flex; }
-
-    .live-banner-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--kick);
-      box-shadow: 0 0 10px var(--kick);
-      animation: livePulse 1.6s infinite ease-in-out;
-    }
-
-    .hero-title {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(34px, 6.2vw, 72px);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.03em;
-      max-width: 900px;
-      margin-bottom: 22px;
-    }
-
-    .hero-sub {
-      max-width: 600px;
-      font-size: clamp(15px, 1.8vw, 18px);
-      line-height: 1.65;
-      color: var(--muted);
-      margin-bottom: 36px;
-    }
-
-    .hero-cta-group {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* 4 ШАГА */
-    .steps-section { padding: 56px 0; }
-
-    .sec-h {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(24px, 3.6vw, 38px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.15;
-      margin-bottom: 32px;
-    }
-
-    .sec-h span { color: var(--muted); }
-
-    .steps-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .step-card {
+    /* КАРТОЧКИ */
+    .card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
-      transition: border-color 0.22s, background 0.22s;
+      border-radius: 20px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      overflow: hidden;
+      transition: border-color 0.22s ease;
     }
 
-    .step-card:hover {
-      border-color: var(--border-hi);
-      background: var(--surface-2);
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+      background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(207, 227, 248, 0.07), transparent 45%);
     }
 
-    .step-num {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 12px;
-      color: var(--dim);
-      margin-bottom: 20px;
-    }
+    .card:hover::before { opacity: 1; }
+    .card:hover { border-color: var(--border-hi); }
 
-    .step-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #ffffff;
-      margin-bottom: 8px;
-    }
-
-    .step-desc {
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-
-    /* ПАРТНЁР 1WIN */
-    .partner-section { padding: 56px 0; }
-
-    .partner-hero {
-      background: linear-gradient(135deg, #131824 0%, #0b0d13 65%);
-      border: 1px solid rgba(207, 227, 248, 0.18);
-      border-radius: 26px;
-      padding: 42px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07), 0 24px 60px rgba(0,0,0,0.45);
+    /* HERO PANEL */
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 36px;
-      align-items: center;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 18px;
+      margin-bottom: 24px;
     }
 
-    .p-meta {
+    .hero-main {
+      padding: 40px;
+      background: linear-gradient(140deg, #131824 0%, #0b0d13 68%);
+      border-color: rgba(207, 227, 248, 0.16);
       display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 18px;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
     }
 
-    .p-name {
+    .hero-h1 {
       font-family: 'Unbounded', sans-serif;
-      font-size: 26px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-
-    .p-tag {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ice);
-      padding: 5px 12px;
-      border-radius: 8px;
-      background: rgba(207, 227, 248, 0.08);
-      border: 1px solid rgba(207, 227, 248, 0.18);
-    }
-
-    .p-big-num {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(32px, 4.6vw, 54px);
+      font-size: clamp(28px, 4vw, 48px);
       font-weight: 800;
       line-height: 1.08;
       letter-spacing: -0.03em;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .bonus-list {
-      list-style: none;
+    .hero-p {
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .hero-side {
+      padding: 30px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      margin-bottom: 20px;
+      justify-content: space-between;
+      gap: 20px;
+      background: linear-gradient(160deg, #10141e 0%, #090b10 100%);
     }
 
-    .bonus-list li {
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ice);
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(207, 227, 248, 0.08);
+      border: 1px solid rgba(207, 227, 248, 0.18);
+      width: fit-content;
+    }
+
+    /* БЛОК ПРЯМОГО ЭФИРА (КАК НА СКРИНЕ) */
+    .stream-section-head {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      color: #e4e9f2;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
-    .bonus-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      display: grid;
-      place-items: center;
+    .stream-section-head h2 {
       font-family: 'Unbounded', sans-serif;
-      font-size: 11px;
-      color: var(--ice);
-      border: 1px solid rgba(207, 227, 248, 0.22);
-      background: rgba(207, 227, 248, 0.06);
-      flex-shrink: 0;
+      font-size: 20px;
+      font-weight: 700;
     }
 
-    .p-right {
-      background: #080a0f;
+    .stream-card {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
+      padding: 20px;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 24px 60px rgba(0,0,0,0.45);
     }
 
-    .promo-label {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-    }
-
-    .promo-copy {
-      width: 100%;
+    .stream-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      padding: 15px 18px;
-      border-radius: 12px;
-      background: #0d1119;
-      border: 1px dashed rgba(207, 227, 248, 0.28);
-      color: #ffffff;
-      font-family: 'Unbounded', sans-serif;
-      font-size: 17px;
+      margin-bottom: 16px;
+    }
+
+    .stream-meta-title {
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .stream-meta-sub {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .stream-frame-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #050608;
+      border: 1px solid var(--border);
+    }
+
+    .stream-frame-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .stream-bottom-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ПРОМО-КНОПКА */
+    .promo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: #080a0f;
+      border: 1px dashed rgba(207, 227, 248, 0.28);
+      color: #fff;
+      font-family: 'Unbounded', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s;
     }
 
-    .promo-copy:hover { border-color: var(--ice); background: #121824; }
+    .promo-btn:hover { border-color: var(--ice); background: #101520; }
 
-    .promo-copy-action {
+    .promo-btn small {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       font-family: 'Manrope', sans-serif;
       font-size: 12px;
       font-weight: 600;
@@ -503,116 +557,93 @@
       color: var(--ice);
     }
 
-    /* КЭШБЕК 50% + РОЗЫГРЫШИ В TELEGRAM */
-    .perks-section { padding: 56px 0; }
+    /* СЕТКИ */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
-    .perks-grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-    }
+    .p-24 { padding: 24px; }
+    .p-32 { padding: 32px; }
+    .mt-24 { margin-top: 24px; }
+    .mt-32 { margin-top: 32px; }
 
-    .perk-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 36px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.04);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 24px;
-      transition: border-color 0.22s;
-    }
-
-    .perk-card:hover { border-color: var(--border-hi); }
-
-    .perk-card.highlight {
-      background: linear-gradient(155deg, #131823 0%, #0b0d13 70%);
-      border-color: rgba(207, 227, 248, 0.18);
-    }
-
-    .perk-big {
+    .sec-title {
       font-family: 'Unbounded', sans-serif;
-      font-size: clamp(42px, 5.5vw, 66px);
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-      margin-bottom: 14px;
-    }
-
-    .perk-title {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 20px;
+      font-size: clamp(22px, 3vw, 32px);
       font-weight: 700;
-      color: #ffffff;
+      letter-spacing: -0.025em;
       margin-bottom: 10px;
     }
 
-    .perk-desc {
+    .sec-desc {
       font-size: 14px;
-      line-height: 1.65;
       color: var(--muted);
-    }
-
-    .perk-note {
-      font-size: 12px;
-      color: var(--dim);
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* БЛОК КАНАЛОВ */
-    .channels-banner {
-      margin: 40px 0 64px;
-      border-radius: 26px;
-      padding: 48px 42px;
-      background: linear-gradient(135deg, #141924 0%, #090b10 60%, #140c11 100%);
-      border: 1px solid var(--border-hi);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-    }
-
-    .cb-title {
-      font-family: 'Unbounded', sans-serif;
-      font-size: clamp(24px, 3.6vw, 38px);
-      font-weight: 800;
-      line-height: 1.12;
-      margin-bottom: 12px;
-    }
-
-    .cb-desc {
-      font-size: 15px;
-      color: var(--muted);
-      max-width: 480px;
       line-height: 1.6;
+      max-width: 640px;
+      margin-bottom: 24px;
     }
 
-    .cb-actions {
-      display: flex;
-      flex-wrap: wrap;
+    .big-num {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(30px, 4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    /* КАЛЬКУЛЯТОР КЭШБЕКА */
+    .calc-box {
+      padding: 32px;
+      background: linear-gradient(145deg, #121723 0%, #0b0d13 75%);
+      border-color: rgba(207, 227, 248, 0.18);
+    }
+
+    .calc-slider {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #1b2230;
+      outline: none;
+      -webkit-appearance: none;
+      appearance: none;
+      margin: 18px 0 24px;
+      cursor: pointer;
+    }
+
+    .calc-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 14px rgba(207, 227, 248, 0.5);
+      border: 3px solid #090b10;
+    }
+
+    .calc-out-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 12px;
     }
 
-    /* FAQ */
-    .faq-section { padding: 16px 0 72px; }
-
-    .faq-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .calc-metric {
+      background: #080a0f;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
     }
 
+    .calc-metric-lbl { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
+    .calc-metric-val { font-family: 'Unbounded', sans-serif; font-size: 20px; font-weight: 700; color: #fff; }
+    .calc-metric-val.ice { color: var(--ice); }
+
+    /* FAQ */
     .faq-item {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
+      margin-bottom: 10px;
       overflow: hidden;
-      transition: border-color 0.2s;
     }
 
     .faq-item.open { border-color: var(--border-hi); }
@@ -621,35 +652,25 @@
       width: 100%;
       background: none;
       border: none;
-      color: #ffffff;
+      color: #fff;
       font-family: inherit;
       font-size: 15px;
       font-weight: 600;
       text-align: left;
-      padding: 20px 24px;
+      padding: 18px 22px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       cursor: pointer;
     }
 
-    .faq-chev {
-      width: 18px;
-      height: 18px;
-      color: var(--muted);
-      flex-shrink: 0;
-      transition: transform 0.22s ease, color 0.22s ease;
-    }
-
-    .faq-item.open .faq-chev {
-      transform: rotate(180deg);
-      color: #ffffff;
-    }
+    .faq-chev { width: 18px; height: 18px; color: var(--muted); transition: transform 0.22s; flex-shrink: 0; }
+    .faq-item.open .faq-chev { transform: rotate(180deg); color: #fff; }
 
     .faq-a {
       display: none;
-      padding: 0 24px 20px;
+      padding: 0 22px 18px;
       font-size: 14px;
       line-height: 1.65;
       color: var(--muted);
@@ -657,50 +678,74 @@
 
     .faq-item.open .faq-a { display: block; }
 
-    /* ФУТЕР */
-    .footer {
+    /* ФУТЕР 18+ */
+    .footer-18 {
+      margin-top: 48px;
+      padding-top: 28px;
       border-top: 1px solid var(--border);
-      padding: 36px 0 52px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
+      gap: 20px;
     }
 
-    .age {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      max-width: 680px;
-    }
-
+    .age-wrap { display: flex; align-items: flex-start; gap: 14px; max-width: 680px; }
     .age-pill {
       flex-shrink: 0;
       padding: 6px 12px;
-      border-radius: 10px;
+      border-radius: 9px;
       font-family: 'Unbounded', sans-serif;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 700;
       color: #fda4af;
       background: rgba(190, 18, 60, 0.16);
       border: 1px solid rgba(225, 29, 72, 0.4);
     }
+    .age-wrap p { font-size: 12px; line-height: 1.6; color: var(--dim); }
 
-    .age p { font-size: 12px; line-height: 1.6; color: var(--dim); }
-
-    .foot-brand {
-      font-family: 'Unbounded', sans-serif;
-      font-size: 13px;
-      color: var(--dim);
+    /* НИЖНЯЯ МОБИЛЬНАЯ ПАНЕЛЬ (КАК ПРИЛОЖЕНИЕ) */
+    .mobile-tabbar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      background: rgba(9, 11, 16, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
     }
+
+    .m-tab {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 2px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .m-tab svg { width: 19px; height: 19px; }
+    .m-tab.active { color: #ffffff; background: rgba(207, 227, 248, 0.08); }
 
     /* TOAST */
     .toast {
       position: fixed;
       bottom: 24px;
       right: 24px;
-      z-index: 70;
+      z-index: 80;
       padding: 12px 18px;
       border-radius: 12px;
       background: #141924;
@@ -716,27 +761,17 @@
 
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.in { opacity: 1; transform: translateY(0); }
-
-    @media (max-width: 920px) {
-      .nav, .desktop-only { display: none; }
-      .burger-btn { display: inline-flex; }
-      .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .partner-hero, .perks-grid { grid-template-columns: 1fr; }
-      .partner-hero { padding: 28px; }
-      .channels-banner { padding: 34px 24px; }
-    }
-
-    @media (max-width: 560px) {
-      .container, .header-in { padding-left: 18px; padding-right: 18px; }
-      .steps-grid { grid-template-columns: 1fr; }
-      .hero { padding: 54px 0 36px; }
-      .hero-cta-group .btn { width: 100%; }
-      .cb-actions { width: 100%; }
-      .cb-actions .btn { width: 100%; }
-      .perk-card { padding: 24px; }
-      .p-right { padding: 20px; }
+    @media (max-width: 1024px) {
+      .sidebar { display: none; }
+      .workspace { margin-left: 0; padding-bottom: 76px; }
+      .mobile-logo { display: inline-flex; }
+      .page-crumb { display: none; }
+      .mobile-tabbar { display: grid; }
+      .topbar { padding: 0 18px; }
+      .content { padding: 22px 18px 48px; }
+      .hero-grid, .grid-2, .grid-3, .grid-4, .calc-out-grid { grid-template-columns: 1fr; }
+      .hero-main { padding: 28px; }
+      .toast { bottom: 84px; right: 16px; }
     }
   </style>
 </head>
@@ -744,233 +779,457 @@
   <canvas id="snow" aria-hidden="true"></canvas>
   <div id="toast" class="toast">Промокод BRV777 скопирован</div>
 
-  <!-- ШАПКА -->
-  <header class="header">
-    <div class="header-in">
-      <a href="#top" class="logo">
-        <svg viewBox="0 0 100 100" width="24" height="24" fill="none">
-          <defs>
-            <linearGradient id="bGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="55%" stop-color="#c3d4e8"/>
-              <stop offset="100%" stop-color="#6b7788"/>
-            </linearGradient>
-          </defs>
-          <path d="M18 88 L36 28 L86 12 L52 50 L62 68 L30 76 Z M38 42 L31 66 L50 61 L44 49 L62 31 Z" fill="url(#bGrad)" fill-rule="evenodd"/>
-        </svg>
-        <span>BOROV 777</span>
-      </a>
-
-      <nav class="nav">
-        <a href="#partner">Партнёр</a>
-        <a href="#cashback">Кэшбек 50%</a>
-        <a href="#channels">Каналы</a>
-        <a href="#faq">Вопросы</a>
-      </nav>
-
-      <div class="header-btns">
-        <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm desktop-only">
-          <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-          <span>Telegram</span>
-        </a>
-        <a id="hdr-kick-btn" href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-          <span class="live-dot"></span>
-          <svg class="kick-ico" viewBox="0 0 24 24" fill="#07080b"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
-          <span id="hdr-kick-label">Kick</span>
-        </a>
-        <button id="burger-btn" class="burger-btn" type="button" aria-label="Открыть меню" aria-expanded="false">
-          <svg id="burger-ico" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- МОБИЛЬНОЕ МЕНЮ -->
-    <div id="mobile-drawer" class="mobile-drawer">
-      <div class="mobile-links">
-        <a href="#partner">Партнёр 1win</a>
-        <a href="#cashback">Кэшбек 50%</a>
-        <a href="#channels">Каналы</a>
-        <a href="#faq">Частые вопросы</a>
-      </div>
-      <div class="mobile-actions">
-        <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-          <svg viewBox="0 0 24 24" fill="#07080b"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
-          <span>Kick</span>
-        </a>
-        <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
-          <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-          <span>Telegram</span>
-        </a>
-      </div>
-    </div>
-  </header>
-
-  <main id="top" class="container">
-    <!-- HERO -->
-    <section class="hero">
-      <!-- Показывается автоматически только когда стрим реально онлайн -->
-      <a id="hero-live-banner" href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="live-banner">
-        <span class="live-banner-dot"></span>
-        <span id="hero-live-text">Стрим идёт на Kick</span>
-      </a>
-
-      <h1 class="hero-title steel-grad">Площадка канала<br>BOROV 777</h1>
-      <p class="hero-sub">
-        Официальный партнёр 1win с промокодом <strong style="color:#fff">BRV777</strong>, личный кэшбек 50% на первый депозит, прямые эфиры на Kick и все розыгрыши в Telegram.
-      </p>
-      <div class="hero-cta-group">
-        <a id="hero-kick-btn" href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          <span class="live-dot"></span>
-          <svg class="kick-ico" viewBox="0 0 24 24" fill="#07080b"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
-          <span id="hero-kick-label">Смотреть Kick</span>
-        </a>
-        <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-          <span>Telegram-канал</span>
-        </a>
-      </div>
-    </section>
-
-    <!-- 4 ШАГА -->
-    <section class="steps-section reveal">
-      <h2 class="sec-h">Как забрать<br><span>все бонусы канала</span></h2>
-      <div class="steps-grid">
-        <div class="step-card">
-          <div class="step-num">01</div>
-          <div class="step-title">Перейди в 1win</div>
-          <p class="step-desc">Зарегистрируй аккаунт по официальной ссылке канала ниже.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">02</div>
-          <div class="step-title">Введи BRV777</div>
-          <p class="step-desc">Активируй 500% к депозиту и еженедельный Cashback до 30%.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">03</div>
-          <div class="step-title">Кэшбек 50% от меня</div>
-          <p class="step-desc">Получай 50% кэшбека на первый депозит от BOROV 777.</p>
-        </div>
-        <div class="step-card">
-          <div class="step-num">04</div>
-          <div class="step-title">Залетай в Telegram</div>
-          <p class="step-desc">Все розыгрыши, анонсы стримов и раздачи проходят в ТГ.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ПАРТНЁР: 1WIN -->
-    <section id="partner" class="partner-section reveal">
-      <h2 class="sec-h">Мой партнёр<br><span>и бонусы по промокоду</span></h2>
-      <div class="partner-hero">
-        <div>
-          <div class="p-meta">
-            <span class="p-name">1win</span>
-            <span class="p-tag">Официальный партнёр</span>
+  <div class="app-shell">
+    <!-- ЛЕВОЕ МЕНЮ (DESKTOP) -->
+    <aside class="sidebar">
+      <div>
+        <a href="#/home" class="sb-brand" data-route="home">
+          <div class="sb-mark">
+            <svg viewBox="0 0 100 100" width="22" height="22" fill="none">
+              <defs>
+                <linearGradient id="bGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="55%" stop-color="#c3d4e8"/>
+                  <stop offset="100%" stop-color="#6b7788"/>
+                </linearGradient>
+              </defs>
+              <path d="M18 88 L36 28 L86 12 L52 50 L62 68 L30 76 Z M38 42 L31 66 L50 61 L44 49 L62 31 Z" fill="url(#bGrad)" fill-rule="evenodd"/>
+            </svg>
           </div>
-          <div class="p-big-num steel-grad">500% к депозиту</div>
-          <ul class="bonus-list">
-            <li><span class="bonus-num">1</span><span>500% к депозиту по промокоду</span></li>
-            <li><span class="bonus-num">2</span><span>до 30% Cashback каждую неделю</span></li>
-          </ul>
-          <p style="font-size:13px;color:var(--dim);line-height:1.6;">
-            Регистрируйся по ссылке ниже и вводи промокод <strong style="color:var(--ice)">BRV777</strong> — это закрепляет аккаунт за каналом для получения 50% кэшбека на первый депозит.
-          </p>
+          <div>
+            <div class="sb-title">BOROV 777</div>
+            <div id="sb-status" class="sb-status">
+              <span class="sb-status-dot"></span>
+              <span id="sb-status-text">Kick канал</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="sb-group-label">Навигация</div>
+        <nav class="sb-nav">
+          <button type="button" class="nav-item active" data-route="home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Главная</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="stream">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+            <span>Прямой эфир</span>
+            <span id="nav-live-tag" class="nav-live-tag">LIVE</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="partner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>
+            <span>Партнёр 1win</span>
+          </button>
+
+          <button type="button" class="nav-item" data-route="cashback">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 18V6"/></svg>
+            <span>Кэшбек 50% и ТГ</span>
+          </button>
+
+          <div class="sb-group-label">Партнёрство</div>
+          <button type="button" class="nav-item" data-route="ads">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+            <span>Рекламодателям</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sb-bottom">
+        <div class="sb-promo-box" data-copy="BRV777" title="Нажми, чтобы скопировать промокод">
+          <div>
+            <div class="sb-promo-sub">Промокод 1win</div>
+            <div class="sb-promo-code">BRV777</div>
+          </div>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#cfe3f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
         </div>
 
-        <div class="p-right">
-          <div class="promo-label">Промокод при регистрации</div>
-          <button type="button" class="promo-copy" data-copy="BRV777">
-            <span>BRV777</span>
-            <span class="promo-copy-action">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span>Копировать</span>
-            </span>
-          </button>
-          <a href="https://1wnaej.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">
-            <span>Перейти в 1win</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
+          <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          <span>Telegram</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <a href="#/home" class="mobile-logo" data-route="home">
+            <svg viewBox="0 0 100 100" width="22" height="22" fill="none"><path d="M18 88 L36 28 L86 12 L52 50 L62 68 L30 76 Z M38 42 L31 66 L50 61 L44 49 L62 31 Z" fill="url(#bGrad)" fill-rule="evenodd"/></svg>
+            <span>BOROV 777</span>
+          </a>
+          <div id="page-crumb" class="page-crumb">Главная / Обзор канала</div>
+        </div>
+
+        <div class="topbar-right">
+          <a href="https://1wnaej.com/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>1win • BRV777</span>
+          </a>
+          <a id="top-kick-btn" href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+            <span class="live-dot"></span>
+            <svg class="kick-ico" viewBox="0 0 24 24" fill="#07080b"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
+            <span id="top-kick-label">Kick</span>
           </a>
         </div>
-      </div>
-    </section>
+      </header>
 
-    <!-- КЭШБЕК 50% + РОЗЫГРЫШИ В ТГ -->
-    <section id="cashback" class="perks-section reveal">
-      <h2 class="sec-h">Кэшбек и розыгрыши<br><span>для зрителей канала</span></h2>
-      <div class="perks-grid">
-        <div class="perk-card highlight">
-          <div>
-            <div class="perk-big steel-grad">50%</div>
-            <div class="perk-title">Кэшбек на первый депозит</div>
-            <p class="perk-desc">
-              Личное предложение от BOROV 777 для тех, кто регистрируется в 1win по ссылке канала с промокодом <strong style="color:#fff">BRV777</strong>. После первого депозита напиши в Telegram, чтобы получить 50% кэшбека.
-            </p>
-          </div>
-          <div class="perk-note">Только для новых аккаунтов по ссылке канала с промокодом BRV777</div>
-        </div>
+      <main class="content">
+        <!-- ================================================================
+             СТРАНИЦА 1: ГЛАВНАЯ
+             ================================================================ -->
+        <section id="view-home" class="view active">
+          <div class="hero-grid">
+            <div class="card hero-main">
+              <div>
+                <h1 class="hero-h1 steel-grad">Площадка канала<br>BOROV 777</h1>
+                <p class="hero-p">
+                  Официальный партнёр <strong style="color:#fff">1win</strong> с промокодом <strong style="color:#fff">BRV777</strong>, личный кэшбек 50% на первый депозит, прямые эфиры на Kick и все розыгрыши в Telegram.
+                </p>
+              </div>
+              <div class="hero-btns">
+                <a href="https://1wnaej.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+                  <span>Перейти в 1win</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+                <button type="button" class="btn btn-secondary btn-lg" data-route="cashback">
+                  <span>Кэшбек 50%</span>
+                </button>
+                <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-lg">
+                  <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                  <span>Telegram</span>
+                </a>
+              </div>
+            </div>
 
-        <div class="perk-card">
-          <div>
-            <div class="perk-title" style="font-size:22px;margin-bottom:14px;">Розыгрыши в Telegram</div>
-            <p class="perk-desc">
-              Все розыгрыши, раздачи и анонсы прямых эфиров проходят исключительно в моём Telegram-канале. Подписывайся и включай уведомления, чтобы не пропускать посты.
-            </p>
+            <div class="card hero-side">
+              <div>
+                <div class="tag">Официальный партнёр</div>
+                <div class="big-num steel-grad" style="margin-top:16px;">500%</div>
+                <div style="font-size:15px;font-weight:700;color:#fff;margin-top:6px;">к депозиту в 1win</div>
+                <p style="font-size:13px;color:var(--muted);margin-top:8px;line-height:1.55;">
+                  + до 30% Cashback каждую неделю и личный кэшбек 50% на первый депозит от BOROV 777.
+                </p>
+              </div>
+              <button type="button" class="promo-btn" style="width:100%;" data-copy="BRV777">
+                <span>BRV777</span>
+                <small>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Копировать
+                </small>
+              </button>
+            </div>
           </div>
-          <div>
-            <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
-              <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-              <span>Открыть Telegram</span>
+
+          <!-- ВСТРОЕННЫЙ ПЛЕЕР KICK ПРЯМО НА ГЛАВНОЙ (КАК НА СКРИНЕ) -->
+          <div class="mt-32">
+            <div class="stream-section-head">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#cfe3f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <h2>Прямой эфир</h2>
+            </div>
+
+            <div class="stream-card">
+              <div class="stream-card-head">
+                <div>
+                  <div class="stream-meta-title">Смотреть на Kick</div>
+                  <div class="stream-meta-sub">
+                    <span>bor0v777</span>
+                    <svg viewBox="0 0 24 24" width="15" height="15" fill="#53fc18"><path d="M12 2l2.4 2.6 3.5-.4.8 3.4 3 1.9-1.4 3.2 1.4 3.2-3 1.9-.8 3.4-3.5-.4L12 22l-2.4-2.6-3.5.4-.8-3.4-3-1.9 1.4-3.2-1.4-3.2 3-1.9.8-3.4 3.5.4L12 2zm-1.2 13.2l5-5-1.4-1.4-3.6 3.6-1.6-1.6-1.4 1.4 3 3z"/></svg>
+                  </div>
+                </div>
+                <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  <span>Открыть на Kick</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+
+              <div class="stream-frame-wrap">
+                <iframe
+                  src="https://player.kick.com/bor0v777"
+                  title="Прямой эфир BOROV777 на Kick"
+                  allowfullscreen="true"
+                  scrolling="no">
+                </iframe>
+              </div>
+
+              <div class="stream-bottom-bar">
+                <div style="font-size:13px;color:var(--muted);">
+                  Играем в <strong style="color:#fff">1win</strong> • Промокод <strong style="color:var(--ice)">BRV777</strong> даёт 500% к депозиту + 50% кэшбек на первый депозит от канала
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-secondary" data-copy="BRV777">Копировать BRV777</button>
+                  <a href="https://1wnaej.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Перейти в 1win</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 ШАГА -->
+          <div class="grid-4 mt-24">
+            <div class="card p-24">
+              <div class="f-disp" style="font-size:12px;color:var(--dim);margin-bottom:14px;">01</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Перейди в 1win</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.5;">Зарегистрируй аккаунт по официальной ссылке канала.</p>
+            </div>
+            <div class="card p-24">
+              <div class="f-disp" style="font-size:12px;color:var(--dim);margin-bottom:14px;">02</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Введи BRV777</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.5;">Активируй 500% к депозиту и Cashback до 30% каждую неделю.</p>
+            </div>
+            <div class="card p-24">
+              <div class="f-disp" style="font-size:12px;color:var(--dim);margin-bottom:14px;">03</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Кэшбек 50% от меня</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.5;">Забирай личный кэшбек 50% на первый депозит от BOROV 777.</p>
+            </div>
+            <div class="card p-24">
+              <div class="f-disp" style="font-size:12px;color:var(--dim);margin-bottom:14px;">04</div>
+              <div style="font-size:15px;font-weight:700;margin-bottom:6px;">Розыгрыши в ТГ</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.5;">Все розыгрыши и анонсы стримов выходят в Telegram.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             СТРАНИЦА 2: ПРЯМОЙ ЭФИР (ПОЛНЫЙ ФОКУС НА СТРИМЕ)
+             ================================================================ -->
+        <section id="view-stream" class="view">
+          <div class="sec-title steel-grad">Прямой эфир Kick</div>
+          <p class="sec-desc">Смотри трансляцию BOROV 777 прямо на портале или переходи в чат на Kick. Когда эфир не запущен, плеер показывает канал.</p>
+
+          <div class="stream-card">
+            <div class="stream-card-head">
+              <div>
+                <div class="stream-meta-title">BOROV 777 — Kick Livestream</div>
+                <div class="stream-meta-sub">
+                  <span>kick.com/bor0v777</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="#53fc18"><path d="M12 2l2.4 2.6 3.5-.4.8 3.4 3 1.9-1.4 3.2 1.4 3.2-3 1.9-.8 3.4-3.5-.4L12 22l-2.4-2.6-3.5.4-.8-3.4-3-1.9 1.4-3.2-1.4-3.2 3-1.9.8-3.4 3.5.4L12 2zm-1.2 13.2l5-5-1.4-1.4-3.6 3.6-1.6-1.6-1.4 1.4 3 3z"/></svg>
+                </div>
+              </div>
+              <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                <span>Открыть чат на Kick</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+              </a>
+            </div>
+            <div class="stream-frame-wrap">
+              <iframe
+                src="https://player.kick.com/bor0v777"
+                title="Kick Stream BOROV777"
+                allowfullscreen="true"
+                scrolling="no">
+              </iframe>
+            </div>
+          </div>
+
+          <div class="grid-2 mt-24">
+            <div class="card p-24" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:12px;color:var(--muted);">Официальный партнёр стрима</div>
+                <div class="f-disp" style="font-size:18px;margin-top:4px;">1win • BRV777</div>
+              </div>
+              <a href="https://1wnaej.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Забрать 500%</a>
+            </div>
+            <div class="card p-24" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:12px;color:var(--muted);">Уведомления и розыгрыши</div>
+                <div class="f-disp" style="font-size:18px;margin-top:4px;">Telegram @BOR0V777</div>
+              </div>
+              <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Перейти в ТГ</a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             СТРАНИЦА 3: ПАРТНЁР 1WIN
+             ================================================================ -->
+        <section id="view-partner" class="view">
+          <div class="sec-title steel-grad">Официальный партнёр 1win</div>
+          <p class="sec-desc">Единственная проверенная площадка канала. Регистрация по ссылке с промокодом <strong style="color:#fff">BRV777</strong> открывает бонусы от 1win и личный кэшбек 50% на первый депозит от BOROV 777.</p>
+
+          <div class="card p-32" style="background:linear-gradient(135deg,#131824 0%,#0b0d13 68%);border-color:rgba(207,227,248,0.2);">
+            <div class="grid-2" style="align-items:center;">
+              <div>
+                <div class="tag">Официальный партнёр</div>
+                <div class="big-num steel-grad" style="margin:16px 0 18px;">500% к депозиту</div>
+                <div style="display:flex;flex-direction:column;gap:10px;font-size:15px;font-weight:600;color:#e5ebf4;">
+                  <div>1. 500% к депозиту по промокоду BRV777</div>
+                  <div>2. до 30% Cashback каждую неделю</div>
+                  <div>3. 50% кэшбек на первый депозит лично от BOROV 777</div>
+                </div>
+              </div>
+              <div style="background:#080a0f;border:1px solid var(--border);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:14px;">
+                <div style="font-size:12px;color:var(--muted);">Промокод при регистрации</div>
+                <button type="button" class="promo-btn" style="width:100%;" data-copy="BRV777">
+                  <span>BRV777</span>
+                  <small>Копировать</small>
+                </button>
+                <a href="https://1wnaej.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg" style="width:100%;">
+                  <span>Перейти в 1win</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- КАЛЬКУЛЯТОР БОНУСА И КЭШБЕКА -->
+          <div class="card calc-box mt-24">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+              <div>
+                <div class="f-disp" style="font-size:18px;">Калькулятор первого депозита</div>
+                <div style="font-size:13px;color:var(--muted);margin-top:4px;">Подвигай сумму, чтобы увидеть расчёт бонуса и личного кэшбека 50%</div>
+              </div>
+              <div class="f-disp steel-grad" id="calc-dep-display" style="font-size:24px;">5 000 ₽</div>
+            </div>
+
+            <input id="calc-slider" class="calc-slider" type="range" min="1000" max="50000" step="500" value="5000" />
+
+            <div class="calc-out-grid">
+              <div class="calc-metric">
+                <div class="calc-metric-lbl">Твой первый депозит</div>
+                <div class="calc-metric-val" id="calc-out-dep">5 000 ₽</div>
+              </div>
+              <div class="calc-metric">
+                <div class="calc-metric-lbl">Бонус 1win (до 500%)</div>
+                <div class="calc-metric-val" id="calc-out-bonus">до 25 000 ₽</div>
+              </div>
+              <div class="calc-metric" style="border-color:rgba(207,227,248,0.25);">
+                <div class="calc-metric-lbl">Личный кэшбек 50% от BOROV 777</div>
+                <div class="calc-metric-val ice" id="calc-out-cb">2 500 ₽</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             СТРАНИЦА 4: КЭШБЕК 50% И РОЗЫГРЫШИ В TELEGRAM
+             ================================================================ -->
+        <section id="view-cashback" class="view">
+          <div class="sec-title steel-grad">Кэшбек 50% и розыгрыши</div>
+          <p class="sec-desc">Все условия по личному кэшбеку на первый депозит и розыгрышам в Telegram-канале.</p>
+
+          <div class="grid-2">
+            <div class="card p-32" style="background:linear-gradient(155deg,#131823 0%,#0b0d13 72%);border-color:rgba(207,227,248,0.18);display:flex;flex-direction:column;justify-content:space-between;gap:22px;">
+              <div>
+                <div class="big-num steel-grad">50%</div>
+                <div class="f-disp" style="font-size:19px;margin:12px 0 10px;">Кэшбек на первый депозит</div>
+                <p style="font-size:14px;line-height:1.65;color:var(--muted);">
+                  Личное предложение от BOROV 777 для новых аккаунтов 1win, зарегистрированных по ссылке канала с промокодом <strong style="color:#fff">BRV777</strong>. После первого депозита напиши в Telegram для проверки и начисления.
+                </p>
+              </div>
+              <a href="https://1wnaej.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width:100%;">Зарегистрироваться в 1win</a>
+            </div>
+
+            <div class="card p-32" style="display:flex;flex-direction:column;justify-content:space-between;gap:22px;">
+              <div>
+                <div class="tag">Telegram @BOR0V777</div>
+                <div class="f-disp" style="font-size:21px;margin:16px 0 10px;">Розыгрыши в Telegram</div>
+                <p style="font-size:14px;line-height:1.65;color:var(--muted);">
+                  Все розыгрыши, раздачи и уведомления о старте стримов проходят исключительно в моём Telegram-канале. Подписывайся и включай уведомления.
+                </p>
+              </div>
+              <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" style="width:100%;">
+                <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                <span>Открыть Telegram</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="mt-32">
+            <div class="f-disp" style="font-size:20px;margin-bottom:16px;">Частые вопросы</div>
+            <div id="faq-list"></div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             СТРАНИЦА 5: РЕКЛАМОДАТЕЛЯМ (MEDIA KIT)
+             ================================================================ -->
+        <section id="view-ads" class="view">
+          <div class="sec-title steel-grad">Сотрудничество и реклама</div>
+          <p class="sec-desc">Открыт к долгосрочным партнёрствам с iGaming-проектами и брендами. Единый фирменный визуальный стиль на Kick, в Telegram и на портале borov777.online.</p>
+
+          <div class="grid-3">
+            <div class="card p-24">
+              <div class="tag">Формат 01</div>
+              <div class="f-disp" style="font-size:16px;margin:16px 0 8px;">Интеграция на стриме</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.6;">Размещение логотипа проекта в фирменной табличке на оверлее, брендированные панели под плеером Kick и живые эфиры.</p>
+            </div>
+            <div class="card p-24">
+              <div class="tag">Формат 02</div>
+              <div class="f-disp" style="font-size:16px;margin:16px 0 8px;">Трафик через портал</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.6;">Выделенная карточка партнёра на borov777.online с копированием промокода в один клик и калькулятором бонуса.</p>
+            </div>
+            <div class="card p-24">
+              <div class="tag">Формат 03</div>
+              <div class="f-disp" style="font-size:16px;margin:16px 0 8px;">Telegram-поддержка</div>
+              <p style="font-size:13px;color:var(--muted);line-height:1.6;">Закреплённые посты, промо-анонсы перед эфирами и совместные розыгрыши для активной аудитории канала.</p>
+            </div>
+          </div>
+
+          <div class="card p-32 mt-24" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;background:linear-gradient(135deg,#131824 0%,#0b0d13 70%);border-color:rgba(207,227,248,0.2);">
+            <div>
+              <div class="f-disp" style="font-size:20px;">Обсудить размещение</div>
+              <p style="font-size:14px;color:var(--muted);margin-top:6px;">Напиши по вопросам партнёрства через официальный Telegram-канал BOROV 777.</p>
+            </div>
+            <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-lg">
+              <svg viewBox="0 0 24 24" fill="#07080b"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+              <span>Связаться в Telegram</span>
             </a>
           </div>
-        </div>
-      </div>
-    </section>
+        </section>
 
-    <!-- БЛОК КАНАЛОВ -->
-    <section id="channels" class="channels-banner reveal">
-      <div>
-        <h2 class="cb-title steel-grad">Залетай на Kick<br>и в Telegram</h2>
-        <p class="cb-desc">
-          Прямые эфиры, бонус-ханты и все розыгрыши в одном месте. Выбирай площадку и присоединяйся к комьюнити BOROV 777.
-        </p>
-      </div>
-      <div class="cb-actions">
-        <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" fill="#07080b"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
-          <span>Kick канал</span>
-        </a>
-        <a href="https://t.me/BOR0V777" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
-          <span>Telegram-канал</span>
-        </a>
-      </div>
-    </section>
+        <!-- ФУТЕР 18+ -->
+        <footer class="footer-18">
+          <div class="age-wrap">
+            <div class="age-pill">18+</div>
+            <p>
+              Контент канала носит исключительно развлекательный характер и предназначен для лиц старше 18 лет. Азартные игры не являются способом заработка и связаны с финансовым риском — играй ответственно и только на свободные средства.
+            </p>
+          </div>
+          <div class="f-disp" style="font-size:12px;color:var(--dim);">BOROV 777</div>
+        </footer>
+      </main>
+    </div>
+  </div>
 
-    <!-- FAQ -->
-    <section id="faq" class="faq-section reveal">
-      <h2 class="sec-h">Частые вопросы</h2>
-      <div id="faq-list" class="faq-list"></div>
-    </section>
-
-    <!-- ФУТЕР 18+ -->
-    <footer class="footer">
-      <div class="age">
-        <div class="age-pill">18+</div>
-        <p>
-          Контент канала носит исключительно развлекательный характер и предназначен для лиц старше 18 лет. Азартные игры не являются способом заработка и связаны с финансовым риском — играй ответственно и только на свободные средства.
-        </p>
-      </div>
-      <div class="foot-brand">BOROV 777</div>
-    </footer>
-  </main>
+  <!-- МОБИЛЬНАЯ НИЖНЯЯ НАВИГАЦИЯ -->
+  <nav class="mobile-tabbar" aria-label="Мобильное меню">
+    <button type="button" class="m-tab active" data-route="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      <span>Главная</span>
+    </button>
+    <button type="button" class="m-tab" data-route="stream">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></svg>
+      <span>Эфир</span>
+    </button>
+    <button type="button" class="m-tab" data-route="partner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 12v10H4V12"/><path d="M2 7h20v5H2z"/><path d="M12 22V7"/></svg>
+      <span>1win</span>
+    </button>
+    <button type="button" class="m-tab" data-route="cashback">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 18V6"/></svg>
+      <span>50%</span>
+    </button>
+    <button type="button" class="m-tab" data-route="ads">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+      <span>Реклама</span>
+    </button>
+  </nav>
 
   <script>
     const KICK_CHANNEL = 'bor0v777';
 
+    const ROUTE_TITLES = {
+      home: 'Главная / Обзор канала',
+      stream: 'Прямой эфир / Kick Livestream',
+      partner: 'Партнёр / 1win • BRV777',
+      cashback: 'Бонусы / Кэшбек 50% и Telegram',
+      ads: 'Сотрудничество / Рекламодателям'
+    };
+
     const FAQ_ITEMS = [
       {
         q: 'Как активировать промокод BRV777 в 1win?',
-        a: 'Скопируй промокод BRV777 в блоке 1win, перейди по кнопке «Перейти в 1win» и введи код при регистрации. Это даст до 500% к депозиту и еженедельный Cashback до 30%.'
+        a: 'Скопируй промокод BRV777, перейди по кнопке «Перейти в 1win» и введи код при регистрации. Это даст до 500% к депозиту и еженедельный Cashback до 30%.'
       },
       {
         q: 'Как получить 50% кэшбека на первый депозит от BOROV 777?',
@@ -978,11 +1237,31 @@
       },
       {
         q: 'Где проходят розыгрыши канала?',
-        a: 'Все розыгрыши и раздачи проводятся исключительно в Telegram-канале BOROV 777 — на сайте отдельной регистрации в розыгрышах нет.'
+        a: 'Все розыгрыши и раздачи проводятся исключительно в Telegram-канале BOROV 777.'
       }
     ];
 
-    /* Проверка живого статуса стрима Kick (тихо и безопасно) */
+    /* МАРШРУТИЗАЦИЯ МЕЖДУ РАЗДЕЛАМИ */
+    function switchRoute(route) {
+      if (!ROUTE_TITLES[route]) route = 'home';
+      document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+      const target = document.getElementById(`view-${route}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('[data-route]').forEach((el) => {
+        if (el.classList.contains('nav-item') || el.classList.contains('m-tab')) {
+          el.classList.toggle('active', el.getAttribute('data-route') === route);
+        }
+      });
+
+      document.getElementById('page-crumb').textContent = ROUTE_TITLES[route];
+      if (window.location.hash !== `#/${route}`) {
+        history.replaceState(null, '', `#/${route}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* ЖИВОЙ СТАТУС KICK (БЕЗ ЧИСЛА ЗРИТЕЛЕЙ) */
     async function checkKickLive() {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 5000);
@@ -993,40 +1272,47 @@
         });
         if (!res.ok) return;
         const data = await res.json();
-        const stream = data && data.livestream;
-        const isLive = Boolean(stream && stream.is_live);
-        const viewers = stream && typeof stream.viewer_count === 'number' ? stream.viewer_count : null;
+        const isLive = Boolean(data && data.livestream && data.livestream.is_live);
 
-        const hdrBtn = document.getElementById('hdr-kick-btn');
-        const hdrLbl = document.getElementById('hdr-kick-label');
-        const heroBtn = document.getElementById('hero-kick-btn');
-        const heroLbl = document.getElementById('hero-kick-label');
-        const banner = document.getElementById('hero-live-banner');
-        const bannerTxt = document.getElementById('hero-live-text');
+        const topBtn = document.getElementById('top-kick-btn');
+        const topLbl = document.getElementById('top-kick-label');
+        const sbStatus = document.getElementById('sb-status');
+        const sbText = document.getElementById('sb-status-text');
+        const navTag = document.getElementById('nav-live-tag');
 
         if (isLive) {
-          hdrBtn.classList.add('btn-live-active');
-          heroBtn.classList.add('btn-live-active');
-          hdrLbl.textContent = viewers !== null ? `В ЭФИРЕ (${viewers})` : 'В ЭФИРЕ';
-          heroLbl.textContent = 'Смотреть прямой эфир';
-          bannerTxt.textContent = viewers !== null
-            ? `Сейчас в эфире на Kick — ${viewers} зрит.`
-            : 'Сейчас в прямом эфире на Kick';
-          banner.classList.add('show');
+          topBtn.classList.add('btn-live');
+          topLbl.textContent = 'В ЭФИРЕ';
+          sbStatus.classList.add('is-live');
+          sbText.textContent = 'Сейчас в эфире';
+          navTag.classList.add('show');
         } else {
-          hdrBtn.classList.remove('btn-live-active');
-          heroBtn.classList.remove('btn-live-active');
-          hdrLbl.textContent = 'Kick';
-          heroLbl.textContent = 'Смотреть Kick';
-          banner.classList.remove('show');
+          topBtn.classList.remove('btn-live');
+          topLbl.textContent = 'Kick';
+          sbStatus.classList.remove('is-live');
+          sbText.textContent = 'Kick канал';
+          navTag.classList.remove('show');
         }
       } catch (_) {
-        // Если Kick закрыл CORS-запрос, оставляем стандартный вид без ошибок
       } finally {
         clearTimeout(timeout);
       }
     }
 
+    /* КАЛЬКУЛЯТОР 1WIN + 50% КЭШБЕК */
+    function formatRub(n) {
+      return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    }
+
+    function updateCalc(val) {
+      const dep = Number(val) || 5000;
+      document.getElementById('calc-dep-display').textContent = formatRub(dep);
+      document.getElementById('calc-out-dep').textContent = formatRub(dep);
+      document.getElementById('calc-out-bonus').textContent = 'до ' + formatRub(dep * 5);
+      document.getElementById('calc-out-cb').textContent = formatRub(Math.round(dep * 0.5));
+    }
+
+    /* TOAST И КОПИРОВАНИЕ */
     let toastT = null;
     function toast(msg) {
       const el = document.getElementById('toast');
@@ -1050,17 +1336,26 @@
       document.body.removeChild(ta);
     }
 
-    // Лёгкий зимний снег
+    /* ПОДСВЕТКА КАРТОЧЕК ЗА КУРСОРОМ */
+    document.addEventListener('mousemove', (e) => {
+      document.querySelectorAll('.card').forEach((card) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+
+    /* ЛЁГКИЙ СНЕГ */
     const cv = document.getElementById('snow');
     const ctx = cv.getContext('2d');
     let flakes = [];
     function initSnow() {
       cv.width = window.innerWidth; cv.height = window.innerHeight;
-      const n = Math.min(36, Math.max(16, Math.floor(window.innerWidth / 40)));
+      const n = Math.min(34, Math.max(14, Math.floor(window.innerWidth / 44)));
       flakes = Array.from({ length: n }, () => ({
         x: Math.random() * cv.width, y: Math.random() * cv.height,
-        r: Math.random() * 1.4 + 0.4, vy: Math.random() * 0.4 + 0.15,
-        vx: (Math.random() - 0.5) * 0.16, a: Math.random() * 0.25 + 0.08
+        r: Math.random() * 1.3 + 0.4, vy: Math.random() * 0.38 + 0.14,
+        vx: (Math.random() - 0.5) * 0.14, a: Math.random() * 0.22 + 0.06
       }));
     }
     function tickSnow() {
@@ -1087,39 +1382,39 @@
         </div>
       `).join('');
 
-      // Мобильное меню
-      const burger = document.getElementById('burger-btn');
-      const drawer = document.getElementById('mobile-drawer');
-      const burgerIco = document.getElementById('burger-ico');
-      function setMenu(open) {
-        drawer.classList.toggle('open', open);
-        burger.setAttribute('aria-expanded', String(open));
-        burgerIco.innerHTML = open
-          ? '<path d="M6 6l12 12M18 6L6 18"/>'
-          : '<path d="M4 7h16M4 12h16M4 17h16"/>';
-      }
-      burger.addEventListener('click', () => setMenu(!drawer.classList.contains('open')));
-      drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      const slider = document.getElementById('calc-slider');
+      slider.addEventListener('input', (e) => updateCalc(e.target.value));
+      updateCalc(slider.value);
+
+      const initialHash = window.location.hash.replace('#/', '');
+      switchRoute(ROUTE_TITLES[initialHash] ? initialHash : 'home');
+      window.addEventListener('hashchange', () => {
+        const h = window.location.hash.replace('#/', '');
+        if (ROUTE_TITLES[h]) switchRoute(h);
+      });
+
+      document.body.addEventListener('click', (e) => {
+        const routeEl = e.target.closest('[data-route]');
+        if (routeEl) {
+          e.preventDefault();
+          switchRoute(routeEl.getAttribute('data-route'));
+          return;
+        }
+        const copyEl = e.target.closest('[data-copy]');
+        if (copyEl) {
+          copyCode(copyEl.getAttribute('data-copy'));
+          return;
+        }
+        const fq = e.target.closest('.faq-q');
+        if (fq) { fq.parentElement.classList.toggle('open'); }
+      });
 
       initSnow();
       tickSnow();
       window.addEventListener('resize', initSnow);
 
-      // Живой статус Kick + обновление раз в минуту
       checkKickLive();
       setInterval(checkKickLive, 60000);
-
-      const obs = new IntersectionObserver((entries) => {
-        entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add('in'); });
-      }, { threshold: 0.1 });
-      document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
-
-      document.body.addEventListener('click', (e) => {
-        const c = e.target.closest('[data-copy]');
-        if (c) { copyCode(c.getAttribute('data-copy')); return; }
-        const fq = e.target.closest('.faq-q');
-        if (fq) { fq.parentElement.classList.toggle('open'); }
-      });
     });
   </script>
 </body>
