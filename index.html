@@ -28,7 +28,6 @@
       --muted: #8b9bb4;
       --dim: #55647c;
       --ice: #7dd3fc;
-      --ice-strong: #38bdf8;
       --kick: #53fc18;
       --tg: #2aabee;
       --sidebar-w: 252px;
@@ -73,7 +72,6 @@
       -webkit-text-fill-color: transparent;
     }
 
-    /* SHELL */
     .shell { position: relative; z-index: 2; display: flex; min-height: 100vh; }
 
     /* SIDEBAR */
@@ -132,10 +130,7 @@
     }
 
     .sb-state.is-live { color: #d8ffca; }
-    .sb-state.is-live .sb-dot {
-      background: var(--kick);
-      box-shadow: 0 0 10px var(--kick);
-    }
+    .sb-state.is-live .sb-dot { background: var(--kick); box-shadow: 0 0 10px var(--kick); }
     .sb-state.is-live .sb-dot::after {
       content: "";
       position: absolute;
@@ -181,12 +176,7 @@
     }
 
     .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; transition: transform 0.2s var(--spring); }
-
-    .nav-btn:hover {
-      color: #fff;
-      background: rgba(255, 255, 255, 0.045);
-      transform: translateX(3px);
-    }
+    .nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.045); transform: translateX(3px); }
 
     .nav-btn.active {
       color: #ffffff;
@@ -212,12 +202,9 @@
     }
 
     .live-chip.show { display: inline-block; }
-
     .sb-foot { padding-top: 14px; border-top: 1px solid var(--border); }
 
-    /* =====================================================================
-       3D ТАКТИЛЬНЫЕ КНОПКИ В СТИЛЕ STAKE / GAMDOM / SHUFFLE
-       ===================================================================== */
+    /* 3D КНОПКИ */
     .g-btn {
       position: relative;
       display: inline-flex;
@@ -240,25 +227,22 @@
     }
 
     .g-btn svg { width: 16px; height: 16px; flex-shrink: 0; transition: transform 0.2s var(--spring); }
-
     .g-btn-lg { padding: 15px 26px; font-size: 14.5px; border-radius: 13px; }
 
-    /* Главная 3D платиново-ледяная кнопка с физическим ходом вниз */
+    /* Главная платиновая 3D-кнопка */
     .g-btn-primary {
       background: linear-gradient(180deg, #ffffff 0%, #dbeafe 55%, #bfdbfe 100%);
       color: #070b12;
-      box-shadow:
-        inset 0 1.5px 0 #ffffff,
-        0 4px 0 #64748b,
-        0 10px 26px rgba(125, 211, 252, 0.26);
+      box-shadow: inset 0 1.5px 0 #ffffff, 0 4px 0 #64748b, 0 10px 26px rgba(125, 211, 252, 0.26);
     }
 
-    .g-btn-primary::after {
+    .g-btn-primary::after,
+    .g-btn-kick::after {
       content: "";
       position: absolute;
       top: 0; left: -130%;
       width: 65%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
       transform: skewX(-24deg);
       transition: left 0.55s var(--spring);
     }
@@ -266,103 +250,78 @@
     .g-btn-primary:hover {
       transform: translateY(-2px);
       filter: brightness(1.04);
-      box-shadow:
-        inset 0 1.5px 0 #ffffff,
-        0 6px 0 #64748b,
-        0 14px 34px rgba(125, 211, 252, 0.42);
+      box-shadow: inset 0 1.5px 0 #ffffff, 0 6px 0 #64748b, 0 14px 34px rgba(125, 211, 252, 0.42);
     }
 
-    .g-btn-primary:hover::after { left: 155%; }
-    .g-btn-primary:hover .ico-go { transform: translate(2px, -2px); }
+    .g-btn-primary:hover::after,
+    .g-btn-kick:hover::after { left: 155%; }
+    .g-btn-primary:hover .ico-go,
+    .g-btn-kick:hover .ico-go,
+    .g-btn-dark:hover .ico-go { transform: translate(2px, -2px); }
 
     .g-btn-primary:active {
       transform: translateY(3px);
-      box-shadow:
-        inset 0 1px 0 #ffffff,
-        0 1px 0 #64748b,
-        0 4px 12px rgba(125, 211, 252, 0.22);
+      box-shadow: inset 0 1px 0 #ffffff, 0 1px 0 #64748b, 0 4px 12px rgba(125, 211, 252, 0.22);
     }
 
-    /* Вторичная 3D тёмная игровая кнопка */
+    /* Фирменная 3D-кнопка Kick (#53FC18) */
+    .g-btn-kick {
+      background: linear-gradient(180deg, #62ff2e 0%, #53fc18 55%, #37c908 100%);
+      color: #051400;
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.6),
+        0 4px 0 #1f7a03,
+        0 10px 26px rgba(83, 252, 24, 0.28);
+    }
+
+    .g-btn-kick:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+      box-shadow:
+        inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+        0 6px 0 #1f7a03,
+        0 14px 36px rgba(83, 252, 24, 0.48);
+    }
+
+    .g-btn-kick:active {
+      transform: translateY(3px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 1px 0 #1f7a03;
+    }
+
+    /* Тёмная 3D-кнопка */
     .g-btn-dark {
       background: linear-gradient(180deg, #1d2637 0%, #141b28 100%);
       color: #f1f5f9;
       border: 1px solid rgba(255, 255, 255, 0.11);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 4px 0 #090d14,
-        0 8px 20px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 4px 0 #090d14, 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
     .g-btn-dark:hover {
       transform: translateY(-2px);
       border-color: rgba(147, 197, 253, 0.4);
       background: linear-gradient(180deg, #243046 0%, #192233 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.2),
-        0 6px 0 #090d14,
-        0 12px 26px rgba(56, 189, 248, 0.16);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 6px 0 #090d14, 0 12px 26px rgba(56, 189, 248, 0.16);
     }
 
-    .g-btn-dark:hover .ico-go { transform: translate(2px, -2px); }
-
-    .g-btn-dark:active {
-      transform: translateY(3px);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        0 1px 0 #090d14,
-        0 3px 10px rgba(0, 0, 0, 0.4);
-    }
+    .g-btn-dark:active { transform: translateY(3px); box-shadow: 0 1px 0 #090d14; }
 
     /* 3D кнопка Telegram */
     .g-btn-tg {
       background: linear-gradient(180deg, #243347 0%, #182334 100%);
       color: #e0f2fe;
       border: 1px solid rgba(42, 171, 238, 0.35);
-      box-shadow:
-        inset 0 1px 0 rgba(125, 211, 252, 0.22),
-        0 4px 0 #0b1320,
-        0 8px 22px rgba(42, 171, 238, 0.16);
+      box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.22), 0 4px 0 #0b1320, 0 8px 22px rgba(42, 171, 238, 0.16);
     }
 
     .g-btn-tg:hover {
       transform: translateY(-2px);
       border-color: rgba(42, 171, 238, 0.7);
-      box-shadow:
-        inset 0 1px 0 rgba(125, 211, 252, 0.3),
-        0 6px 0 #0b1320,
-        0 14px 28px rgba(42, 171, 238, 0.3);
+      box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.3), 0 6px 0 #0b1320, 0 14px 28px rgba(42, 171, 238, 0.3);
     }
 
-    .g-btn-tg:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #0b1320;
-    }
+    .g-btn-tg:active { transform: translateY(3px); box-shadow: 0 1px 0 #0b1320; }
 
-    /* 3D кнопка LIVE Kick */
-    .g-btn-live {
-      background: linear-gradient(180deg, #53fc18 0%, #37c908 100%) !important;
-      color: #051400 !important;
-      border: none !important;
-      box-shadow:
-        inset 0 1.5px 0 rgba(255,255,255,0.55),
-        0 4px 0 #1f7a03,
-        0 10px 28px rgba(83, 252, 24, 0.38) !important;
-    }
-
-    .g-btn-live:hover {
-      transform: translateY(-2px);
-      box-shadow:
-        inset 0 1.5px 0 rgba(255,255,255,0.65),
-        0 6px 0 #1f7a03,
-        0 14px 36px rgba(83, 252, 24, 0.52) !important;
-    }
-
-    .g-btn-live:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #1f7a03 !important;
-    }
-
+    /* Пульсирующая точка LIVE на кнопке Kick */
     .live-dot {
       position: relative;
       width: 8px; height: 8px;
@@ -374,9 +333,7 @@
     .g-btn-live .live-dot { display: inline-block; }
     .g-btn-live .kick-ico { display: none; }
 
-    /* =====================================================================
-       КАРТОЧКИ С БЕГУЩИМ ЛУЧОМ И 3D-НАКЛОНОМ (TILT)
-       ===================================================================== */
+    /* КАРТОЧКИ + ЛУЧ */
     .card {
       position: relative;
       background: linear-gradient(160deg, #131a27 0%, #0d121b 100%);
@@ -401,7 +358,6 @@
     .card:hover::before { opacity: 1; }
     .card:hover { border-color: var(--border-hi); }
 
-    /* Вращающийся световой луч по краю флагманских карточек */
     .beam-wrap {
       position: relative;
       padding: 1.5px;
@@ -418,20 +374,17 @@
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
 
-    @keyframes spinBeam {
-      to { --beam-angle: 360deg; }
-    }
+    @keyframes spinBeam { to { --beam-angle: 360deg; } }
 
     .beam-inner {
       border-radius: 19.5px;
       background: linear-gradient(145deg, #141c2b 0%, #0c1018 70%);
-      height: 100%;
-      width: 100%;
+      height: 100%; width: 100%;
       position: relative;
       overflow: hidden;
     }
 
-    /* ПРОМО-КНОПКА С 3D ХОДОМ И ИСКРАМИ */
+    /* ПРОМО 3D */
     .promo-3d {
       width: 100%;
       padding: 14px 18px;
@@ -454,36 +407,13 @@
       box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 6px 0 #05070c, 0 10px 24px rgba(56, 189, 248, 0.2);
     }
 
-    .promo-3d:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #05070c;
-    }
-
-    .promo-3d.copied {
-      border-style: solid;
-      border-color: var(--kick);
-      box-shadow: 0 4px 0 #0b2404, 0 0 22px rgba(83, 252, 24, 0.25);
-    }
-
-    .promo-hint {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ice);
-    }
-
+    .promo-3d:active { transform: translateY(3px); box-shadow: 0 1px 0 #05070c; }
+    .promo-3d.copied { border-style: solid; border-color: var(--kick); box-shadow: 0 4px 0 #0b2404, 0 0 22px rgba(83, 252, 24, 0.25); }
+    .promo-hint { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--ice); }
     .promo-3d.copied .promo-hint { color: var(--kick); }
 
     /* MAIN & TOPBAR */
-    .main {
-      flex: 1;
-      margin-left: var(--sidebar-w);
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
+    .main { flex: 1; margin-left: var(--sidebar-w); min-width: 0; display: flex; flex-direction: column; }
 
     .topbar {
       position: sticky;
@@ -502,19 +432,11 @@
     }
 
     .m-brand { display: none; align-items: center; gap: 9px; text-decoration: none; color: #fff; font-size: 15px; font-weight: 800; }
-
     .crumb { font-size: 13px; font-weight: 600; color: var(--muted); display: inline-flex; align-items: center; gap: 8px; }
     .crumb strong { color: #fff; }
-
     .topbar-right { display: flex; align-items: center; gap: 10px; }
 
-    .content {
-      flex: 1;
-      max-width: 1120px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 32px 36px 68px;
-    }
+    .content { flex: 1; max-width: 1120px; width: 100%; margin: 0 auto; padding: 32px 36px 68px; }
 
     .view { display: none; }
     .view.active { display: block; }
@@ -527,7 +449,6 @@
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    /* LAYOUTS */
     .hero-grid { display: grid; grid-template-columns: 1.22fr 0.78fr; gap: 18px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
@@ -537,212 +458,83 @@
     .mt-20 { margin-top: 20px; }
     .mt-28 { margin-top: 28px; }
 
-    .h1 {
-      font-size: clamp(32px, 4.3vw, 52px);
-      font-weight: 800;
-      line-height: 1.05;
-      letter-spacing: -0.035em;
-      margin-bottom: 14px;
-    }
-
+    .h1 { font-size: clamp(32px, 4.3vw, 52px); font-weight: 800; line-height: 1.05; letter-spacing: -0.035em; margin-bottom: 14px; }
     .lead { font-size: 15px; line-height: 1.65; color: var(--muted); max-width: 500px; }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      width: fit-content;
-      padding: 5px 11px;
-      border-radius: 8px;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--ice);
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(125, 211, 252, 0.28);
+      display: inline-flex; align-items: center; gap: 7px; width: fit-content;
+      padding: 5px 11px; border-radius: 8px; font-size: 11px; font-weight: 700;
+      color: var(--ice); background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(125, 211, 252, 0.28);
     }
 
-    .big-stat {
-      font-size: clamp(40px, 4.8vw, 56px);
-      font-weight: 800;
-      letter-spacing: -0.04em;
-      line-height: 1;
-    }
-
+    .big-stat { font-size: clamp(40px, 4.8vw, 56px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
     .view-title { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; letter-spacing: -0.03em; margin-bottom: 8px; }
     .view-sub { font-size: 14.5px; color: var(--muted); line-height: 1.6; max-width: 620px; margin-bottom: 24px; }
 
-    /* STREAM DECK */
     .stream-top { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
     .stream-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 14px;
-      overflow: hidden;
-      background: #04060a;
-      border: 1px solid rgba(255,255,255,0.09);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden;
+      background: #04060a; border: 1px solid rgba(255,255,255,0.09); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
     }
     .stream-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .stream-bar {
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
 
-    /* КАЛЬКУЛЯТОР */
     .range-input {
-      width: 100%;
-      height: 8px;
-      border-radius: 99px;
-      outline: none;
-      -webkit-appearance: none;
-      appearance: none;
+      width: 100%; height: 8px; border-radius: 99px; outline: none; -webkit-appearance: none; appearance: none;
       background: linear-gradient(90deg, #7dd3fc var(--pct, 10%), #1c2638 var(--pct, 10%));
-      margin: 20px 0 24px;
-      cursor: pointer;
+      margin: 20px 0 24px; cursor: pointer;
     }
     .range-input::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 22px; height: 22px;
-      border-radius: 50%;
-      background: #ffffff;
-      border: 3px solid #0c1018;
-      box-shadow: 0 0 16px rgba(125, 211, 252, 0.7);
-      transition: transform 0.15s;
+      -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%;
+      background: #ffffff; border: 3px solid #0c1018; box-shadow: 0 0 16px rgba(125, 211, 252, 0.7); transition: transform 0.15s;
     }
     .range-input::-webkit-slider-thumb:hover { transform: scale(1.15); }
 
-    .metric-box {
-      background: #0a0e16;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
-    }
+    .metric-box { background: #0a0e16; border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.06); }
     .metric-lbl { font-size: 12px; color: var(--muted); margin-bottom: 6px; }
     .metric-val { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 800; color: #fff; }
 
-    /* FAQ */
-    .faq-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 10px;
-      overflow: hidden;
-      transition: border-color 0.2s;
-    }
+    .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 10px; overflow: hidden; transition: border-color 0.2s; }
     .faq-item.open { border-color: var(--border-hi); }
     .faq-q {
-      width: 100%;
-      background: none;
-      border: none;
-      color: #fff;
-      font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 700;
-      text-align: left;
-      padding: 18px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      cursor: pointer;
+      width: 100%; background: none; border: none; color: #fff; font-family: inherit; font-size: 14.5px; font-weight: 700;
+      text-align: left; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; cursor: pointer;
     }
     .faq-chev { width: 17px; height: 17px; color: var(--muted); transition: transform 0.22s var(--spring), color 0.2s; flex-shrink: 0; }
     .faq-item.open .faq-chev { transform: rotate(180deg); color: var(--ice); }
     .faq-a { display: none; padding: 0 20px 18px; font-size: 13.5px; line-height: 1.65; color: var(--muted); }
     .faq-item.open .faq-a { display: block; }
 
-    /* ФУТЕР 18+ */
-    .footer {
-      margin-top: 52px;
-      padding-top: 26px;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
+    .footer { margin-top: 52px; padding-top: 26px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
     .age-row { display: flex; align-items: flex-start; gap: 14px; max-width: 680px; }
     .age-tag {
-      flex-shrink: 0;
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      font-weight: 800;
-      color: #fda4af;
-      background: rgba(225, 29, 72, 0.16);
-      border: 1px solid rgba(225, 29, 72, 0.42);
+      flex-shrink: 0; padding: 6px 11px; border-radius: 9px; font-family: 'JetBrains Mono', monospace;
+      font-size: 12px; font-weight: 800; color: #fda4af; background: rgba(225, 29, 72, 0.16); border: 1px solid rgba(225, 29, 72, 0.42);
     }
     .age-row p { font-size: 12px; line-height: 1.6; color: var(--dim); }
 
-    /* МОБИЛЬНЫЙ TABBAR */
     .mobile-tabs {
-      display: none;
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      z-index: 50;
-      background: rgba(11, 15, 23, 0.96);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border-top: 1px solid var(--border);
-      padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
-      grid-template-columns: repeat(5, 1fr);
-      gap: 2px;
+      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(11, 15, 23, 0.96); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border-top: 1px solid var(--border); padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, 1fr); gap: 2px;
     }
     .m-tab {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 10px;
-      font-weight: 700;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 6px 2px;
-      border-radius: 10px;
-      cursor: pointer;
+      background: none; border: none; color: var(--muted); font-family: inherit; font-size: 10px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px 2px; border-radius: 10px; cursor: pointer;
     }
     .m-tab svg { width: 18px; height: 18px; }
     .m-tab.active { color: #fff; background: rgba(56, 189, 248, 0.14); }
 
-    /* ИСКРЫ ПРИ КОПИРОВАНИИ */
-    .spark {
-      position: fixed;
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      pointer-events: none;
-      z-index: 99;
-      background: var(--ice);
-      box-shadow: 0 0 10px var(--ice);
-    }
+    .spark { position: fixed; width: 6px; height: 6px; border-radius: 50%; pointer-events: none; z-index: 99; background: var(--ice); box-shadow: 0 0 10px var(--ice); }
 
-    /* TOAST */
     .toast {
-      position: fixed;
-      bottom: 24px; right: 24px;
-      z-index: 80;
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: #141c2b;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 700;
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
+      position: fixed; bottom: 24px; right: 24px; z-index: 80; padding: 12px 18px; border-radius: 12px;
+      background: #141c2b; border: 1px solid rgba(125, 211, 252, 0.35); box-shadow: 0 16px 36px rgba(0, 0, 0, 0.65);
+      color: #fff; font-size: 13px; font-weight: 700; opacity: 0; transform: translateY(10px); pointer-events: none;
       transition: opacity 0.22s var(--spring), transform 0.22s var(--spring);
     }
     .toast.show { opacity: 1; transform: translateY(0); }
@@ -851,9 +643,9 @@
             <svg viewBox="0 0 24 24" fill="#2AABEE"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
             <span>Telegram</span>
           </a>
-          <a id="top-kick-btn" href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="g-btn g-btn-primary">
+          <a id="top-kick-btn" href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="g-btn g-btn-kick">
             <span class="live-dot"></span>
-            <svg class="kick-ico" viewBox="0 0 24 24" fill="#070b12"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
+            <svg class="kick-ico" viewBox="0 0 24 24" fill="#051400"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
             <span id="top-kick-label">Kick</span>
           </a>
         </div>
@@ -885,7 +677,6 @@
               </div>
             </div>
 
-            <!-- Карточка 1win с вращающимся световым лучом -->
             <div class="beam-wrap tilt-card">
               <div class="beam-inner p-32" style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
                 <div>
@@ -910,7 +701,7 @@
           <!-- ВСТРОЕННЫЙ ПЛЕЕР KICK -->
           <div class="mt-28 stagger">
             <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
-              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#7dd3fc" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#53fc18" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
               <h2 style="font-size:20px;font-weight:800;letter-spacing:-0.02em;">Прямой эфир</h2>
             </div>
 
@@ -923,9 +714,9 @@
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="#53fc18"><path d="M12 2l2.4 2.6 3.5-.4.8 3.4 3 1.9-1.4 3.2 1.4 3.2-3 1.9-.8 3.4-3.5-.4L12 22l-2.4-2.6-3.5.4-.8-3.4-3-1.9 1.4-3.2-1.4-3.2 3-1.9.8-3.4 3.5.4L12 2zm-1.2 13.2l5-5-1.4-1.4-3.6 3.6-1.6-1.6-1.4 1.4 3 3z"/></svg>
                   </div>
                 </div>
-                <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="g-btn g-btn-dark">
+                <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="g-btn g-btn-kick">
+                  <svg viewBox="0 0 24 24" fill="#051400"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
                   <span>Открыть на Kick</span>
-                  <svg class="ico-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
                 </a>
               </div>
 
@@ -986,9 +777,9 @@
                   <svg viewBox="0 0 24 24" width="15" height="15" fill="#53fc18"><path d="M12 2l2.4 2.6 3.5-.4.8 3.4 3 1.9-1.4 3.2 1.4 3.2-3 1.9-.8 3.4-3.5-.4L12 22l-2.4-2.6-3.5.4-.8-3.4-3-1.9 1.4-3.2-1.4-3.2 3-1.9.8-3.4 3.5.4L12 2zm-1.2 13.2l5-5-1.4-1.4-3.6 3.6-1.6-1.6-1.4 1.4 3 3z"/></svg>
                 </div>
               </div>
-              <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="g-btn g-btn-primary">
+              <a href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="g-btn g-btn-kick">
+                <svg viewBox="0 0 24 24" fill="#051400"><path d="M4 3h5v6.5L14.5 3H20l-6.5 8.5L20.5 21H15l-6-7.5V21H4V3z"/></svg>
                 <span>Открыть чат на Kick</span>
-                <svg class="ico-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
               </a>
             </div>
             <div class="stream-frame">
@@ -1271,7 +1062,6 @@
       }
     }
 
-    /* ИСКРЫ ПРИ КОПИРОВАНИИ ПРОМОКОДА */
     function burstSparks(x, y) {
       for (let i = 0; i < 12; i++) {
         const s = document.createElement('span');
@@ -1338,7 +1128,6 @@
       document.getElementById('calc-out-cb').textContent = fmtRub(Math.round(dep * 0.5));
     }
 
-    /* 3D TILT + SPOTLIGHT НА КАРТОЧКАХ */
     document.addEventListener('mousemove', (e) => {
       document.querySelectorAll('.card').forEach((c) => {
         const r = c.getBoundingClientRect();
@@ -1356,9 +1145,7 @@
           const py = (e.clientY - r.top) / r.height - 0.5;
           card.style.transform = `perspective(900px) rotateX(${(-py * 6).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-2px)`;
         });
-        card.addEventListener('mouseleave', () => {
-          card.style.transform = '';
-        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
       });
     }
 
