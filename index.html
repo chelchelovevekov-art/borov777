@@ -808,10 +808,9 @@
   <main id="top" class="container">
     <!-- HERO -->
     <section class="hero">
-      <!-- Показывается автоматически только когда стрим реально онлайн -->
       <a id="hero-live-banner" href="https://kick.com/bor0v777" target="_blank" rel="noopener noreferrer" class="live-banner">
         <span class="live-banner-dot"></span>
-        <span id="hero-live-text">Стрим идёт на Kick</span>
+        <span id="hero-live-text">Сейчас в прямом эфире на Kick</span>
       </a>
 
       <h1 class="hero-title steel-grad">Площадка канала<br>BOROV 777</h1>
@@ -982,7 +981,7 @@
       }
     ];
 
-    /* Проверка живого статуса стрима Kick (тихо и безопасно) */
+    /* Проверка живого статуса стрима Kick (без отображения числа зрителей) */
     async function checkKickLive() {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 5000);
@@ -995,7 +994,6 @@
         const data = await res.json();
         const stream = data && data.livestream;
         const isLive = Boolean(stream && stream.is_live);
-        const viewers = stream && typeof stream.viewer_count === 'number' ? stream.viewer_count : null;
 
         const hdrBtn = document.getElementById('hdr-kick-btn');
         const hdrLbl = document.getElementById('hdr-kick-label');
@@ -1007,11 +1005,9 @@
         if (isLive) {
           hdrBtn.classList.add('btn-live-active');
           heroBtn.classList.add('btn-live-active');
-          hdrLbl.textContent = viewers !== null ? `В ЭФИРЕ (${viewers})` : 'В ЭФИРЕ';
+          hdrLbl.textContent = 'В ЭФИРЕ';
           heroLbl.textContent = 'Смотреть прямой эфир';
-          bannerTxt.textContent = viewers !== null
-            ? `Сейчас в эфире на Kick — ${viewers} зрит.`
-            : 'Сейчас в прямом эфире на Kick';
+          bannerTxt.textContent = 'Сейчас в прямом эфире на Kick';
           banner.classList.add('show');
         } else {
           hdrBtn.classList.remove('btn-live-active');
@@ -1021,7 +1017,6 @@
           banner.classList.remove('show');
         }
       } catch (_) {
-        // Если Kick закрыл CORS-запрос, оставляем стандартный вид без ошибок
       } finally {
         clearTimeout(timeout);
       }
@@ -1087,7 +1082,6 @@
         </div>
       `).join('');
 
-      // Мобильное меню
       const burger = document.getElementById('burger-btn');
       const drawer = document.getElementById('mobile-drawer');
       const burgerIco = document.getElementById('burger-ico');
@@ -1105,7 +1099,6 @@
       tickSnow();
       window.addEventListener('resize', initSnow);
 
-      // Живой статус Kick + обновление раз в минуту
       checkKickLive();
       setInterval(checkKickLive, 60000);
 
