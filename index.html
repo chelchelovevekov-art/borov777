@@ -2497,6 +2497,7 @@
             <input id="w-admin-secret-input" type="password" placeholder="Введи пароль..." autocomplete="current-password" required />
           </div>
         </div>
+        <div id="w-admin-err" style="display:none;margin-bottom:12px;padding:10px 12px;border-radius:9px;background:rgba(239,68,68,0.12);border:1px solid rgba(239,68,68,0.35);color:#fca5a5;font-size:12px;line-height:1.45;font-weight:600;"></div>
         <button type="submit" id="w-admin-submit" class="btn btn-white btn-lg" style="width:100%;">Войти в админку колеса</button>
       </form>
     </div>
@@ -3079,17 +3080,55 @@
         launchConfetti();
       }
 
-      async function pushStateToCloud(payload) {
-        if (!sb || !wIsAdmin || !wAdminSecret) return false;
-        const { error } = await sb.rpc('borov_wheel_update', {
-          p_secret: wAdminSecret,
-          p_data: payload
+      // Нативные REST-вызовы Supabase (работают всегда, даже если CDN supabase-js заблокирован)
+      async function fetchWheelRow() {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/wheel_state?id=eq.1&select=*`, {
+          method: 'GET',
+          headers: {
+            'apikey': SUPABASE_PUB_KEY,
+            'Accept': 'application/json'
+          },
+          cache: 'no-store'
         });
-        if (error) {
-          toast('Ошибка синхронизации: проверь пароль админа');
-          return false;
+        if (!res.ok) {
+          const txt = await res.text().catch(() => '');
+          throw new Error(`HTTP ${res.status}: ${txt}`);
+        }
+        const rows = await res.json();
+        return Array.isArray(rows) && rows.length ? rows[0] : null;
+      }
+
+      async function rpcWheelUpdate(secret, payload) {
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/rpc/borov_wheel_update`, {
+          method: 'POST',
+          headers: {
+            'apikey': SUPABASE_PUB_KEY,
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ p_secret: secret, p_data: payload })
+        });
+        if (!res.ok) {
+          let msg = `HTTP ${res.status}`;
+          try {
+            const j = await res.json();
+            msg = j.message || j.hint || j.details || msg;
+          } catch (_) {}
+          throw new Error(msg);
         }
         return true;
+      }
+
+      async function pushStateToCloud(payload) {
+        if (!wIsAdmin || !wAdminSecret) return false;
+        try {
+          await rpcWheelUpdate(wAdminSecret, payload);
+          if (wSyncTxt) wSyncTxt.textContent = 'LIVE SYNC';
+          return true;
+        } catch (err) {
+          toast('Ошибка синхронизации: ' + (err.message || 'проверь Supabase'));
+          return false;
+        }
       }
 
       function scheduleAdminSync() {
@@ -3156,7 +3195,6 @@
         const remoteDur = Number(row.duration) || 5500;
         const remoteSpinId = Number(row.spin_id) || 0;
 
-        // Если это новый LIVE-спин и мы не инициировали его сами в этом окне
         if (!isInitial && remoteSpinId > wLastSpinId && remoteNames.length >= 2) {
           wLastSpinId = remoteSpinId;
           wNames = remoteNames.slice();
@@ -3229,35 +3267,40 @@
       }
 
       async function initSupabaseWheel() {
-        if (!sb) {
-          if (wSyncTxt) wSyncTxt.textContent = 'OFFLINE';
-          return;
-        }
         try {
-          const { data, error } = await sb.from('wheel_state').select('*').eq('id', 1).single();
-          if (!error && data) {
-            applyRemoteState(data, true);
+          const row = await fetchWheelRow();
+          if (row) {
+            applyRemoteState(row, true);
             if (wSyncTxt) wSyncTxt.textContent = 'LIVE SYNC';
           }
-        } catch (_) {}
+        } catch (err) {
+          if (wSyncTxt) wSyncTxt.textContent = 'ПРОВЕРЬ SQL';
+        }
 
-        // Realtime WebSocket подписка на мгновенные спины
-        sb.channel('borov-wheel-live')
-          .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'wheel_state', filter: 'id=eq.1' }, (payload) => {
-            if (payload && payload.new) applyRemoteState(payload.new, false);
-          })
-          .subscribe((status) => {
-            if (status === 'SUBSCRIBED' && wSyncTxt) wSyncTxt.textContent = 'LIVE SYNC';
-          });
+        // Realtime WebSocket подписка (если supabase-js загрузился)
+        if (sb) {
+          try {
+            sb.channel('borov-wheel-live')
+              .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'wheel_state', filter: 'id=eq.1' }, (payload) => {
+                if (payload && payload.new) applyRemoteState(payload.new, false);
+              })
+              .subscribe((status) => {
+                if (status === 'SUBSCRIBED' && wSyncTxt) wSyncTxt.textContent = 'LIVE SYNC';
+              });
+          } catch (_) {}
+        }
 
-        // Резервный опрос раз в 4 сек на случай, если у зрителя сеть блокирует WebSocket
+        // Быстрый резервный опрос каждые 1.5 сек пока открыта вкладка Колесо (гарантированная синхронизация на любой сети)
         setInterval(async () => {
           if (wSpinning || !document.getElementById('view-wheel')?.classList.contains('active')) return;
           try {
-            const { data } = await sb.from('wheel_state').select('*').eq('id', 1).single();
-            if (data) applyRemoteState(data, false);
+            const row = await fetchWheelRow();
+            if (row) {
+              applyRemoteState(row, false);
+              if (wSyncTxt) wSyncTxt.textContent = 'LIVE SYNC';
+            }
           } catch (_) {}
-        }, 4000);
+        }, 1500);
       }
 
       async function adminSpinWheel() {
@@ -3290,7 +3333,6 @@
         const spinId = Date.now();
         wLastSpinId = spinId;
 
-        // Мгновенно отправляем старт спина в Supabase — все зрители запускают колесо синхронно!
         pushStateToCloud({
           names: spinNames,
           eliminated: wEliminated,
@@ -3377,7 +3419,6 @@
         });
       }
 
-      // Проверка и переключение Админ-режима
       function setAdminUI(active) {
         wIsAdmin = active;
         document.body.classList.toggle('wheel-admin', active);
@@ -3386,17 +3427,32 @@
       }
 
       async function verifyAndLoginAdmin(secret, silent = false) {
-        if (!sb || !secret) return false;
-        const { error } = await sb.rpc('borov_wheel_update', { p_secret: secret, p_data: {} });
-        if (error) {
-          if (!silent) toast('Неверный пароль админа');
+        const errBox = document.getElementById('w-admin-err');
+        if (errBox) { errBox.style.display = 'none'; errBox.textContent = ''; }
+        if (!secret) return false;
+        try {
+          await rpcWheelUpdate(secret, {});
+          wAdminSecret = secret;
+          try { localStorage.setItem(ADMIN_SECRET_KEY, secret); } catch (_) {}
+          setAdminUI(true);
+          if (!silent) toast('Админ-режим колеса активирован');
+          return true;
+        } catch (err) {
+          if (!silent) {
+            const raw = String(err.message || '');
+            let nice = raw;
+            if (raw.includes('Invalid admin secret')) {
+              nice = 'Неверный пароль. Введи тот самый пароль, который ты прописал в SQL вместо МОЙ_СЕКРЕТ_777.';
+            } else if (raw.includes('Could not find the function') || raw.includes('404')) {
+              nice = 'Функция borov_wheel_update не найдена в Supabase — выполни SQL-скрипт в SQL Editor и нажми Run.';
+            } else if (raw.includes('Failed to fetch')) {
+              nice = 'Нет связи с Supabase (если тестируешь прямо в превью чата, оно может блокировать внешние запросы — проверь на borov777.online).';
+            }
+            if (errBox) { errBox.textContent = nice; errBox.style.display = 'block'; }
+            toast('Не удалось войти в админку');
+          }
           return false;
         }
-        wAdminSecret = secret;
-        try { localStorage.setItem(ADMIN_SECRET_KEY, secret); } catch (_) {}
-        setAdminUI(true);
-        if (!silent) toast('Админ-режим колеса активирован');
-        return true;
       }
 
       // Авто-вход в админку, если пароль уже сохранён в твоём браузере
