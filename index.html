@@ -2139,7 +2139,7 @@
               <p class="view-p" style="margin-bottom:0;">Прямой розыгрыш на выбывание от BOROV 777: каждый спин выбивает одного участника, последний выживший забирает приз.</p>
             </div>
             <div style="display:flex;align-items:center;gap:8px;">
-              <span id="w-sync-pill" class="live-sync-pill"><span class="live-sync-dot"></span><span id="w-sync-txt">LIVE SYNC</span></span>
+              <span id="w-sync-pill" class="live-sync-pill"><span class="live-sync-dot"></span><span id="w-sync-txt">ПОДКЛЮЧЕНИЕ...</span></span>
               <button type="button" id="w-admin-toggle-btn" class="w-mini-btn" title="Вход для стримера">
                 <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 <span id="w-admin-btn-lbl">Админ</span>
@@ -2544,6 +2544,7 @@
       });
       if (window.location.hash !== `#/${route}`) history.replaceState(null, '', `#/${route}`);
       window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (route === 'wheel' && typeof pollWheelOnce === 'function') pollWheelOnce(false);
     }
 
     async function checkKickLive() {
@@ -3123,7 +3124,7 @@
         if (!wIsAdmin || !wAdminSecret) return false;
         try {
           await rpcWheelUpdate(wAdminSecret, payload);
-          if (wSyncTxt) wSyncTxt.textContent = 'LIVE SYNC';
+          if (wSyncTxt) wSyncTxt.textContent = `LIVE • ${wNames.length} уч.`;
           return true;
         } catch (err) {
           toast('Ошибка синхронизации: ' + (err.message || 'проверь Supabase'));
@@ -3266,41 +3267,41 @@
         syncWheelUI();
       }
 
-      async function initSupabaseWheel() {
+      async function pollWheelOnce(isInitial = false) {
         try {
           const row = await fetchWheelRow();
-          if (row) {
-            applyRemoteState(row, true);
-            if (wSyncTxt) wSyncTxt.textContent = 'LIVE SYNC';
+          if (!row) {
+            if (wSyncTxt) wSyncTxt.textContent = 'НЕТ СТРОКИ ID=1';
+            return;
           }
+          applyRemoteState(row, isInitial);
+          if (wSyncTxt) wSyncTxt.textContent = `LIVE • ${(Array.isArray(row.names) ? row.names.length : 0)} уч.`;
         } catch (err) {
-          if (wSyncTxt) wSyncTxt.textContent = 'ПРОВЕРЬ SQL';
+          const m = String(err.message || 'ERR').slice(0, 28);
+          if (wSyncTxt) wSyncTxt.textContent = `ERR: ${m}`;
         }
+      }
 
-        // Realtime WebSocket подписка (если supabase-js загрузился)
+      async function initSupabaseWheel() {
+        await pollWheelOnce(true);
+
         if (sb) {
           try {
             sb.channel('borov-wheel-live')
               .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'wheel_state', filter: 'id=eq.1' }, (payload) => {
-                if (payload && payload.new) applyRemoteState(payload.new, false);
+                if (payload && payload.new) {
+                  applyRemoteState(payload.new, false);
+                  if (wSyncTxt) wSyncTxt.textContent = `LIVE • ${(Array.isArray(payload.new.names) ? payload.new.names.length : 0)} уч.`;
+                }
               })
-              .subscribe((status) => {
-                if (status === 'SUBSCRIBED' && wSyncTxt) wSyncTxt.textContent = 'LIVE SYNC';
-              });
+              .subscribe();
           } catch (_) {}
         }
 
-        // Быстрый резервный опрос каждые 1.5 сек пока открыта вкладка Колесо (гарантированная синхронизация на любой сети)
-        setInterval(async () => {
+        setInterval(() => {
           if (wSpinning || !document.getElementById('view-wheel')?.classList.contains('active')) return;
-          try {
-            const row = await fetchWheelRow();
-            if (row) {
-              applyRemoteState(row, false);
-              if (wSyncTxt) wSyncTxt.textContent = 'LIVE SYNC';
-            }
-          } catch (_) {}
-        }, 1500);
+          pollWheelOnce(false);
+        }, 1000);
       }
 
       async function adminSpinWheel() {
@@ -3333,7 +3334,7 @@
         const spinId = Date.now();
         wLastSpinId = spinId;
 
-        pushStateToCloud({
+        await pushStateToCloud({
           names: spinNames,
           eliminated: wEliminated,
           mode: wMode,
