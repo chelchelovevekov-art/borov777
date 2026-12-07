@@ -1643,155 +1643,465 @@
 
 
     /* =========================================================================
-       ЛИДЕРБОРД BOROV 777 (ПОДИУМ ТОП-3 + ТАБЛИЦА + ТАЙМЕР + АДМИНКА)
+       ЛИДЕРБОРД BOROV 777 — ФЛАГМАНСКИЙ ДИЗАЙН (ARENA HERO + 3D PODIUM + ROWS)
        ========================================================================= */
-    .lb-top-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .lb-timer-bar {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 14px;
-      border-radius: 12px;
-      background: #101218;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-    }
-    .lb-timer-cells {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'Rubik', 'Inter', sans-serif;
-      font-variant-numeric: tabular-nums;
-      font-size: 14px;
-      font-weight: 800;
-      color: #ffffff;
-    }
-    .lb-tcell {
-      padding: 3px 7px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .lb-podium {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      align-items: end;
-      margin-bottom: 20px;
-    }
-
-    .lb-pod-card {
-      padding: 28px 22px 22px;
+    .lb-hero-center {
+      position: relative;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      padding: 6px 0 34px;
     }
+
+    .lb-admin-corner {
+      position: absolute;
+      top: 0;
+      right: 0;
+    }
+
+    .lb-kicker-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--silver);
+      margin-bottom: 14px;
+    }
+    .lb-kicker-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff;
+    }
+
+    .lb-arena-title {
+      font-family: 'Rubik', sans-serif;
+      font-size: clamp(34px, 5vw, 56px);
+      font-weight: 900;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .lb-arena-sub {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+
+    /* Крупный премиальный таймер обратного отсчёта */
+    .lb-countdown {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(22, 26, 35, 0.9) 0%, rgba(11, 13, 18, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .lb-cd-unit {
+      min-width: 62px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #090a0e;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .lb-cd-num {
+      font-family: 'Rubik', sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 22px;
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff;
+    }
+    .lb-cd-lbl {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .lb-cd-sep {
+      font-family: 'Rubik', sans-serif;
+      font-size: 18px;
+      font-weight: 900;
+      color: rgba(255, 255, 255, 0.22);
+      margin-top: -10px;
+    }
+
+    /* ПОДИУМ ТОП-3 С СТУПЕНЧАТОЙ ВЫСОТОЙ И МЕТАЛЛИЧЕСКИМИ АКЦЕНТАМИ */
+    .lb-podium {
+      display: grid;
+      grid-template-columns: 1fr 1.12fr 1fr;
+      gap: 18px;
+      align-items: end;
+      margin-bottom: 28px;
+    }
+
+    .lb-pod-card {
+      position: relative;
+      padding: 0;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: transform 0.25s var(--ease), border-color 0.25s, box-shadow 0.25s;
+    }
+    .lb-pod-card:hover { transform: translateY(-4px); }
+
+    .lb-pod-body {
+      position: relative;
+      z-index: 2;
+      padding: 32px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+    }
+    .lb-pod-card.rank-1 .lb-pod-body { padding-top: 40px; padding-bottom: 22px; }
+
+    /* Огромная фоновая цифра ранга */
+    .lb-pod-wm {
+      position: absolute;
+      top: -12px;
+      right: 14px;
+      font-family: 'Rubik', sans-serif;
+      font-size: 118px;
+      font-weight: 900;
+      line-height: 1;
+      color: rgba(255, 255, 255, 0.032);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* 1-е место — возвышенный флагманский подиум */
     .lb-pod-card.rank-1 {
-      padding-top: 36px;
-      padding-bottom: 28px;
-      border-color: rgba(255, 255, 255, 0.34);
+      min-height: 350px;
+      border: 1px solid rgba(250, 204, 21, 0.42);
       background:
-        radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.12), transparent 68%),
-        linear-gradient(160deg, #1a1e28 0%, #0c0e13 100%);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), 0 0 36px rgba(255, 255, 255, 0.07);
+        radial-gradient(ellipse 85% 55% at 50% 0%, rgba(250, 204, 21, 0.14), transparent 68%),
+        linear-gradient(165deg, #1b1f29 0%, #0b0d12 82%);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.72), 0 0 46px rgba(250, 204, 21, 0.12);
+    }
+    .lb-pod-card.rank-1 .lb-pod-wm { color: rgba(250, 204, 21, 0.055); }
+
+    /* 2-е место — шлифованное серебро */
+    .lb-pod-card.rank-2 {
+      min-height: 312px;
+      border: 1px solid rgba(212, 217, 226, 0.26);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212, 217, 226, 0.1), transparent 65%),
+        linear-gradient(165deg, #171a23 0%, #0b0d12 82%);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.58);
+    }
+
+    /* 3-е место — платиново-бронзовый отблеск */
+    .lb-pod-card.rank-3 {
+      min-height: 292px;
+      border: 1px solid rgba(205, 148, 98, 0.28);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, rgba(205, 148, 98, 0.1), transparent 65%),
+        linear-gradient(165deg, #161922 0%, #0b0d12 82%);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+    }
+
+    .lb-crest-wrap {
+      position: relative;
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+    }
+    .lb-pod-card.rank-1 .lb-crest-wrap {
+      width: 72px; height: 72px; border-radius: 20px;
+      background: linear-gradient(145deg, rgba(250, 204, 21, 0.24), rgba(250, 204, 21, 0.04));
+      border: 1.5px solid rgba(250, 204, 21, 0.58);
+      box-shadow: 0 0 26px rgba(250, 204, 21, 0.24);
+      color: #fde047;
+    }
+    .lb-pod-card.rank-2 .lb-crest-wrap {
+      background: linear-gradient(145deg, rgba(226, 232, 240, 0.18), rgba(226, 232, 240, 0.03));
+      border: 1.5px solid rgba(226, 232, 240, 0.42);
+      box-shadow: 0 0 20px rgba(226, 232, 240, 0.14);
+      color: #e2e8f0;
+    }
+    .lb-pod-card.rank-3 .lb-crest-wrap {
+      background: linear-gradient(145deg, rgba(205, 148, 98, 0.2), rgba(205, 148, 98, 0.03));
+      border: 1.5px solid rgba(205, 148, 98, 0.44);
+      box-shadow: 0 0 18px rgba(205, 148, 98, 0.14);
+      color: #e0a978;
+    }
+    .lb-crest-init {
+      font-family: 'Rubik', sans-serif;
+      font-size: 23px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .lb-pod-card.rank-1 .lb-crest-init { font-size: 27px; }
+    .lb-crest-crown {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.7));
     }
 
     .lb-rank-badge {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 5px 12px;
+      gap: 5px;
+      padding: 4px 12px;
       border-radius: 999px;
       font-family: 'Rubik', sans-serif;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 900;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
-    .lb-rank-badge.r1 { background: #ffffff; color: #08090b; box-shadow: 0 0 18px rgba(255, 255, 255, 0.4); }
-    .lb-rank-badge.r2 { background: rgba(212, 217, 226, 0.16); color: #e4e9f2; border: 1px solid rgba(255, 255, 255, 0.22); }
-    .lb-rank-badge.r3 { background: rgba(255, 255, 255, 0.07); color: var(--muted); border: 1px solid rgba(255, 255, 255, 0.12); }
+    .lb-rank-badge.r1 { background: #facc15; color: #08090b; }
+    .lb-rank-badge.r2 { background: #d4dbe6; color: #08090b; }
+    .lb-rank-badge.r3 { background: #d99b66; color: #08090b; }
 
     .lb-pod-name {
       font-family: 'Rubik', sans-serif;
       font-size: 20px;
       font-weight: 900;
       color: #ffffff;
-      margin-top: 4px;
       word-break: break-word;
+      margin-top: 2px;
     }
-    .lb-pod-card.rank-1 .lb-pod-name { font-size: 24px; }
-    .lb-pod-name.empty { color: var(--dim); font-size: 16px; font-weight: 700; }
+    .lb-pod-card.rank-1 .lb-pod-name { font-size: 23px; }
+    .lb-pod-name.empty { color: var(--dim); font-size: 15px; font-weight: 700; }
 
-    .lb-pod-wager {
-      font-size: 12.5px;
+    /* Строка ОБОРОТ + цветная полоса прогресса как на референсе */
+    .lb-pod-prog-wrap {
+      width: 100%;
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .lb-pod-prog-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .lb-pod-wager-lbl {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       color: var(--muted);
-      font-weight: 600;
     }
-    .lb-pod-wager strong { color: #e4e9f2; font-variant-numeric: tabular-nums; }
-
-    .lb-pod-prize {
-      margin-top: 6px;
-      padding: 8px 16px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      font-family: 'Rubik', sans-serif;
+    .lb-pod-wager-val {
+      font-family: 'Rubik', 'Inter', sans-serif;
       font-variant-numeric: tabular-nums;
-      font-size: 18px;
-      font-weight: 900;
+      font-size: 14.5px;
+      font-weight: 800;
       color: #ffffff;
     }
-    .lb-pod-card.rank-1 .lb-pod-prize {
-      background: linear-gradient(180deg, #ffffff 0%, #d4d9e2 100%);
-      color: #08090b;
-      border-color: transparent;
-      font-size: 21px;
-    }
-
-    .lb-table-wrap {
-      overflow-x: auto;
-    }
-    .lb-table {
+    .lb-pod-bar {
       width: 100%;
-      border-collapse: collapse;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
     }
-    .lb-table th {
-      text-align: left;
-      padding: 13px 18px;
+    .lb-pod-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+    }
+    .lb-pod-card.rank-1 .lb-pod-bar-fill { background: linear-gradient(90deg, #ca8a04, #fde047); }
+    .lb-pod-card.rank-2 .lb-pod-bar-fill { background: linear-gradient(90deg, #64748b, #e2e8f0); }
+    .lb-pod-card.rank-3 .lb-pod-bar-fill { background: linear-gradient(90deg, #8c5a32, #e0a978); }
+
+    /* Слитный нижний блок приза в цвет ранга (1-to-1 как на референсе) */
+    .lb-pod-footer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding: 15px 18px;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+    }
+    .lb-pod-prize-lbl {
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--dim);
-      border-bottom: 1px solid var(--border);
+      opacity: 0.72;
     }
-    .lb-table td {
-      padding: 14px 18px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #e4e9f2;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.045);
+    .lb-pod-prize-val {
+      font-family: 'Rubik', sans-serif;
       font-variant-numeric: tabular-nums;
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1;
     }
-    .lb-table tr:last-child td { border-bottom: none; }
-    .lb-table tr:hover td { background: rgba(255, 255, 255, 0.025); }
-    .lb-table th:last-child, .lb-table td:last-child { text-align: right; }
+
+    .lb-pod-card.rank-1 .lb-pod-footer {
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      color: #090a0c;
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
+      padding: 17px 18px;
+    }
+    .lb-pod-card.rank-1 .lb-pod-prize-lbl { color: #090a0c; opacity: 0.75; }
+    .lb-pod-card.rank-1 .lb-pod-prize-val { font-size: 27px; color: #090a0c; }
+
+    .lb-pod-card.rank-2 .lb-pod-footer {
+      background: linear-gradient(180deg, rgba(212, 219, 230, 0.14) 0%, rgba(212, 219, 230, 0.07) 100%);
+      color: #e2e8f0;
+      border-top: 1px solid rgba(212, 219, 230, 0.22);
+    }
+
+    .lb-pod-card.rank-3 .lb-pod-footer {
+      background: linear-gradient(180deg, rgba(217, 155, 102, 0.16) 0%, rgba(217, 155, 102, 0.07) 100%);
+      color: #e0a978;
+      border-top: 1px solid rgba(217, 155, 102, 0.24);
+    }
+
+    /* ПРОФЕССИОНАЛЬНЫЕ СТРОКИ РЕЙТИНГА #4+ */
+    .lb-list-head {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1.3fr) minmax(0, 1.2fr) 120px;
+      gap: 14px;
+      padding: 0 18px 10px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--dim);
+    }
+    .lb-list-head span:last-child { text-align: right; }
+
+    .lb-rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .lb-row-card {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1.3fr) minmax(0, 1.2fr) 120px;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 18px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #13161e 0%, #0c0e13 100%);
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      transition: border-color 0.2s var(--ease), transform 0.18s var(--ease), background 0.2s;
+    }
+    .lb-row-card:hover {
+      border-color: rgba(255, 255, 255, 0.22);
+      background: linear-gradient(145deg, #171b24 0%, #101218 100%);
+      transform: translateX(3px);
+    }
+
+    .lb-row-rank {
+      width: 40px; height: 34px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      place-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--silver);
+    }
+
+    .lb-row-user {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+    .lb-row-ava {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #222632, #11131a);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: grid;
+      place-items: center;
+      font-family: 'Rubik', sans-serif;
+      font-size: 13px;
+      font-weight: 900;
+      color: #ffffff;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+    .lb-row-nick {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .lb-row-wager-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .lb-row-wager-num {
+      font-family: 'Rubik', 'Inter', sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #e4e9f2;
+    }
+    .lb-row-bar {
+      width: 100%;
+      max-width: 190px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+    }
+    .lb-row-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #6b7280, #ffffff);
+    }
+
+    .lb-row-prize {
+      text-align: right;
+      font-family: 'Rubik', sans-serif;
+      font-variant-numeric: tabular-nums;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffffff;
+    }
+    .lb-row-prize.none { color: var(--dim); font-weight: 700; }
 
     /* Админ-редактор лидерборда */
     .lb-admin-panel {
-      margin-top: 20px;
+      margin-top: 24px;
       padding: 24px;
     }
     .lb-admin-row {
@@ -1817,8 +2127,17 @@
     .lb-inp:focus { border-color: rgba(255, 255, 255, 0.4); }
 
     @media (max-width: 1024px) {
+      .lb-admin-corner { position: static; margin-bottom: 12px; }
+      .lb-countdown { gap: 6px; padding: 10px 12px; }
+      .lb-cd-unit { min-width: 50px; padding: 6px 6px; }
+      .lb-cd-num { font-size: 18px; }
       .lb-podium { grid-template-columns: 1fr; }
-      .lb-pod-card.rank-1 { order: -1; }
+      .lb-pod-card.rank-1 { order: -1; min-height: auto; }
+      .lb-pod-card.rank-2, .lb-pod-card.rank-3 { min-height: auto; }
+      .lb-list-head { display: none; }
+      .lb-row-card { grid-template-columns: 48px 1fr auto; gap: 10px; padding: 12px 14px; }
+      .lb-row-wager-wrap { grid-column: 2 / 3; }
+      .lb-row-prize { grid-column: 3 / 4; grid-row: 1 / 3; align-self: center; }
       .lb-admin-row { grid-template-columns: 28px 1fr 1fr 1fr 32px; gap: 6px; }
     }
 
@@ -2312,51 +2631,67 @@
     </div>
 
         <!-- =======================================================================
-         СТРАНИЦА: ЛИДЕРБОРД BOROV 777 (РЕАЛЬНАЯ ТАБЛИЦА + РУЧНОЕ ОБНОВЛЕНИЕ)
+         СТРАНИЦА: ЛИДЕРБОРД BOROV 777 (ФЛАГМАНСКИЙ ДИЗАЙН)
          ======================================================================= -->
     <div id="view-leaderboard" class="view">
       <div class="sub-upper">
         <div class="inner">
-          <div class="lb-top-meta">
-            <div>
-              <h1 class="view-h1">Лидерборд <span class="chrome-grad" id="lb-pool-head">BOROV 777</span></h1>
-              <p class="view-p" style="margin-bottom:0;">Играй на проверенных проектах по ссылкам канала, поднимайся в таблице и забирай призы по итогам раунда.</p>
-            </div>
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <div class="lb-timer-bar" title="До конца текущего раунда">
-                <span style="font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);">До конца:</span>
-                <div class="lb-timer-cells">
-                  <span class="lb-tcell" id="lb-t-d">00д</span>
-                  <span class="lb-tcell" id="lb-t-h">00ч</span>
-                  <span class="lb-tcell" id="lb-t-m">00м</span>
-                  <span class="lb-tcell" id="lb-t-s">00с</span>
-                </div>
-              </div>
+          <div class="lb-hero-center">
+            <div class="lb-admin-corner">
               <button type="button" id="lb-admin-btn" class="w-mini-btn" title="Управление таблицей (для стримера)">
                 <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
                 <span id="lb-admin-btn-lbl">Админ</span>
               </button>
+            </div>
+
+            <div class="lb-kicker-pill">
+              <span class="lb-kicker-dot"></span>
+              <span>ГОНКА ПО ОБОРОТУ • BOROV 777</span>
+            </div>
+
+            <h1 class="lb-arena-title">
+              <span class="chrome-grad" id="lb-pool-head">500$</span> ЛИДЕРБОРД
+            </h1>
+
+            <p class="lb-arena-sub">
+              Играй на проверенных проектах из раздела «Партнёры» по ссылкам канала, поднимайся в рейтинге и забирай призы по итогам раунда.
+            </p>
+
+            <div class="lb-countdown" title="До конца текущего раунда">
+              <div class="lb-cd-unit">
+                <span class="lb-cd-num" id="lb-t-d">00</span>
+                <span class="lb-cd-lbl">дней</span>
+              </div>
+              <span class="lb-cd-sep">:</span>
+              <div class="lb-cd-unit">
+                <span class="lb-cd-num" id="lb-t-h">00</span>
+                <span class="lb-cd-lbl">часов</span>
+              </div>
+              <span class="lb-cd-sep">:</span>
+              <div class="lb-cd-unit">
+                <span class="lb-cd-num" id="lb-t-m">00</span>
+                <span class="lb-cd-lbl">минут</span>
+              </div>
+              <span class="lb-cd-sep">:</span>
+              <div class="lb-cd-unit">
+                <span class="lb-cd-num" id="lb-t-s">00</span>
+                <span class="lb-cd-lbl">секунд</span>
+              </div>
             </div>
           </div>
 
           <!-- ПОДИУМ ТОП-3 (2-е — 1-е — 3-е) -->
           <div id="lb-podium" class="lb-podium"></div>
 
-          <!-- ТАБЛИЦА МЕСТ #4+ -->
-          <div class="snow-card lb-table-wrap">
-            <table class="lb-table">
-              <thead>
-                <tr>
-                  <th style="width:90px;">Место</th>
-                  <th>Участник</th>
-                  <th>Оборот</th>
-                  <th>Приз</th>
-                </tr>
-              </thead>
-              <tbody id="lb-table-body">
-                <tr><td colspan="4" style="text-align:center;color:var(--dim);padding:26px;">Загрузка таблицы...</td></tr>
-              </tbody>
-            </table>
+          <!-- ТАБЛИЦА МЕСТ #4+ В ФОРМАТЕ ПРЕМИАЛЬНЫХ СТРОК-КАРТОЧЕК -->
+          <div class="lb-list-head">
+            <span>Место</span>
+            <span>Участник</span>
+            <span>Оборот</span>
+            <span>Приз</span>
+          </div>
+          <div id="lb-table-body" class="lb-rows-stack">
+            <div class="lb-row-card" style="grid-template-columns:1fr;text-align:center;color:var(--dim);padding:24px;">Загрузка таблицы...</div>
           </div>
 
           <!-- АДМИН-ПАНЕЛЬ РУЧНОГО ОБНОВЛЕНИЯ ЛИДЕРБОРДА (ТОЛЬКО ДЛЯ СТРИМЕРА) -->
@@ -2375,11 +2710,11 @@
             <div class="grid-3" style="margin-bottom:18px;">
               <div>
                 <label for="lb-cfg-pool" style="display:block;font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Призовой фонд (в шапке)</label>
-                <input id="lb-cfg-pool" class="lb-inp" type="text" placeholder="например, 50 000 ₽" />
+                <input id="lb-cfg-pool" class="lb-inp" type="text" placeholder="например, 500$" />
               </div>
               <div>
                 <label for="lb-cfg-curr" style="display:block;font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Валюта</label>
-                <input id="lb-cfg-curr" class="lb-inp" type="text" placeholder="₽ или $" value="₽" />
+                <input id="lb-cfg-curr" class="lb-inp" type="text" placeholder="$ или ₽" value="$" />
               </div>
               <div>
                 <label for="lb-cfg-end" style="display:block;font-size:11px;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px;">Конец раунда (таймер)</label>
@@ -4043,47 +4378,82 @@
         if (sbLbBadge) sbLbBadge.textContent = pool.length <= 9 ? pool : 'TOP';
 
         const list = Array.isArray(lbState.entries) ? lbState.entries : [];
+        const maxWager = Math.max(1, ...list.map((x) => Number(x.wager) || 0));
 
-        // Подиум: порядок карточек 2-е, 1-е (центр), 3-е
+        // Подиум: 2-е — 1-е (возвышенный центр) — 3-е
         const order = [1, 0, 2];
         const titles = ['1 МЕСТО', '2 МЕСТО', '3 МЕСТО'];
         const cls = ['r1', 'r2', 'r3'];
+        const cardCls = ['rank-1', 'rank-2', 'rank-3'];
+        const crownSvg = '<svg class="lb-crest-crown" viewBox="0 0 24 24" width="22" height="22" fill="#fde047"><path d="M2 18h20v2H2v-2zm0-12l5 5 5-7 5 7 5-5-2 10H4L2 6z"/></svg>';
+
         if (lbPodium) {
           lbPodium.innerHTML = order.map((idx) => {
             const item = list[idx];
             const isFirst = idx === 0;
-            const safeName = item && item.name ? String(item.name).replace(/</g, '&lt;') : '';
-            const wagerStr = item && Number(item.wager) > 0 ? fmtMoney(item.wager, curr) : '—';
+            const rawName = item && item.name ? String(item.name).trim() : '';
+            const safeName = rawName.replace(/</g, '&lt;');
+            const initial = rawName ? rawName.charAt(0).toUpperCase() : String(idx + 1);
+            const wNum = item ? (Number(item.wager) || 0) : 0;
+            const wagerStr = wNum > 0 ? fmtMoney(wNum, curr) : '—';
+            const pct = wNum > 0 ? Math.max(8, Math.min(100, Math.round((wNum / maxWager) * 100))) : 0;
             const prizeStr = item && item.prize ? String(item.prize).replace(/</g, '&lt;') : '—';
-            return `<div class="snow-card lb-pod-card ${isFirst ? 'rank-1' : ''}">
-              ${isFirst ? '<div class="snow-cap" aria-hidden="true"></div>' : ''}
-              <span class="lb-rank-badge ${cls[idx]}">${titles[idx]}</span>
-              <div class="lb-pod-name ${safeName ? '' : 'empty'}">${safeName || 'Свободное место'}</div>
-              <div class="lb-pod-wager">Оборот: <strong>${wagerStr}</strong></div>
-              <div class="lb-pod-prize">${prizeStr}</div>
+            return `<div class="snow-card lb-pod-card ${cardCls[idx]}">
+              <div class="snow-cap" aria-hidden="true"></div>
+              <span class="lb-pod-wm">${idx + 1}</span>
+              <div class="lb-pod-body">
+                <div class="lb-crest-wrap">
+                  ${isFirst ? crownSvg : ''}
+                  <span class="lb-crest-init">${initial}</span>
+                </div>
+                <span class="lb-rank-badge ${cls[idx]}">${titles[idx]}</span>
+                <div class="lb-pod-name ${safeName ? '' : 'empty'}">${safeName || 'Свободное место'}</div>
+                <div class="lb-pod-prog-wrap">
+                  <div class="lb-pod-prog-row">
+                    <span class="lb-pod-wager-lbl">Оборот</span>
+                    <span class="lb-pod-wager-val">${wagerStr}</span>
+                  </div>
+                  <div class="lb-pod-bar"><div class="lb-pod-bar-fill" style="width:${pct}%;"></div></div>
+                </div>
+              </div>
+              <div class="lb-pod-footer">
+                <span class="lb-pod-prize-lbl">ПРИЗ</span>
+                <span class="lb-pod-prize-val">${prizeStr}</span>
+              </div>
             </div>`;
           }).join('');
         }
 
-        // Таблица мест #4+
+        // Карточки-строки мест #4+
         if (lbTableBody) {
           const rest = list.slice(3);
           if (!rest.length) {
-            lbTableBody.innerHTML = `<tr><td colspan="4" style="text-align:center;color:var(--dim);padding:26px;">
+            lbTableBody.innerHTML = `<div class="lb-row-card" style="grid-template-columns:1fr;text-align:center;color:var(--dim);padding:24px;">
               Места с #4 и ниже пока открыты — регистрируйся на проектах из раздела «Партнёры» и попадай в таблицу.
-            </td></tr>`;
+            </div>`;
           } else {
             lbTableBody.innerHTML = rest.map((item, i) => {
               const rank = i + 4;
-              const safeName = String(item.name || '—').replace(/</g, '&lt;');
-              const wagerStr = fmtMoney(item.wager, curr);
-              const prizeStr = String(item.prize || '—').replace(/</g, '&lt;');
-              return `<tr>
-                <td style="color:var(--muted);">#${rank}</td>
-                <td style="color:#ffffff;">${safeName}</td>
-                <td>${wagerStr}</td>
-                <td style="color:#ffffff;">${prizeStr}</td>
-              </tr>`;
+              const rawName = String(item.name || '—').trim();
+              const safeName = rawName.replace(/</g, '&lt;');
+              const initial = rawName && rawName !== '—' ? rawName.charAt(0).toUpperCase() : '#';
+              const wNum = Number(item.wager) || 0;
+              const wagerStr = fmtMoney(wNum, curr);
+              const pct = Math.max(4, Math.min(100, Math.round((wNum / maxWager) * 100)));
+              const rawPrize = String(item.prize || '').trim();
+              const prizeStr = rawPrize ? rawPrize.replace(/</g, '&lt;') : '—';
+              return `<div class="lb-row-card">
+                <div class="lb-row-rank">#${rank}</div>
+                <div class="lb-row-user">
+                  <div class="lb-row-ava">${initial}</div>
+                  <div class="lb-row-nick">${safeName}</div>
+                </div>
+                <div class="lb-row-wager-wrap">
+                  <div class="lb-row-wager-num">${wagerStr}</div>
+                  <div class="lb-row-bar"><div class="lb-row-bar-fill" style="width:${pct}%;"></div></div>
+                </div>
+                <div class="lb-row-prize ${rawPrize ? '' : 'none'}">${prizeStr}</div>
+              </div>`;
             }).join('');
           }
         }
@@ -4140,10 +4510,10 @@
         const h = Math.floor((diff % 86400000) / 3600000);
         const m = Math.floor((diff % 3600000) / 60000);
         const s = Math.floor((diff % 60000) / 1000);
-        dEl.textContent = String(d).padStart(2, '0') + 'д';
-        hEl.textContent = String(h).padStart(2, '0') + 'ч';
-        mEl.textContent = String(m).padStart(2, '0') + 'м';
-        sEl.textContent = String(s).padStart(2, '0') + 'с';
+        dEl.textContent = String(d).padStart(2, '0');
+        hEl.textContent = String(h).padStart(2, '0');
+        mEl.textContent = String(m).padStart(2, '0');
+        sEl.textContent = String(s).padStart(2, '0');
       }
 
       async function fetchLeaderboardState() {
